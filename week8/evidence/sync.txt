@@ -1,0 +1,53 @@
+Reset the isolated course API's in-memory data.
+$ python3 sync.py intent.yaml --dry-run
+VALID: intent.yaml; YANG gate passed.
+PLAN: 14 change(s)
+  PUT /api/v1/vlans/110 {"id": 110, "name": "staff"}
+  PUT /api/v1/vlans/120 {"id": 120, "name": "applications"}
+  PUT /api/v1/vlans/130 {"id": 130, "name": "guests"}
+  PUT /api/v1/vlans/140 {"id": 140, "name": "management"}
+  PUT /api/v1/vlans/150 {"id": 150, "name": "iot_sensors"}
+  PUT /api/v1/vlans/160 {"id": 160, "name": "shared-services"}
+  DELETE /api/v1/vlans/10
+  DELETE /api/v1/vlans/20
+  DELETE /api/v1/vlans/99
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-admin-ssh", "dst": "10.3.40.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "staff-allow-app-https", "dst": "10.3.20.10/32", "port": 443, "protocol": "tcp", "src": "10.3.10.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "sensors-allow-internal-dns", "dst": "10.3.60.53/32", "port": 53, "protocol": "udp", "src": "10.3.50.0/24"}
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-campus", "dst": "10.3.0.0/16", "port": null, "protocol": "any", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "management-allow-app-ping", "dst": "10.3.20.10/32", "port": null, "protocol": "icmp", "src": "10.3.40.0/24"}
+DRY RUN: no configuration writes sent.
+[exit 0]
+
+Dry-run configuration writes: 0.
+
+$ python3 sync.py intent.yaml
+VALID: intent.yaml; YANG gate passed.
+PLAN: 14 change(s)
+  PUT /api/v1/vlans/110 {"id": 110, "name": "staff"}
+  PUT /api/v1/vlans/120 {"id": 120, "name": "applications"}
+  PUT /api/v1/vlans/130 {"id": 130, "name": "guests"}
+  PUT /api/v1/vlans/140 {"id": 140, "name": "management"}
+  PUT /api/v1/vlans/150 {"id": 150, "name": "iot_sensors"}
+  PUT /api/v1/vlans/160 {"id": 160, "name": "shared-services"}
+  DELETE /api/v1/vlans/10
+  DELETE /api/v1/vlans/20
+  DELETE /api/v1/vlans/99
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-admin-ssh", "dst": "10.3.40.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "staff-allow-app-https", "dst": "10.3.20.10/32", "port": 443, "protocol": "tcp", "src": "10.3.10.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "sensors-allow-internal-dns", "dst": "10.3.60.53/32", "port": 53, "protocol": "udp", "src": "10.3.50.0/24"}
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-campus", "dst": "10.3.0.0/16", "port": null, "protocol": "any", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "management-allow-app-ping", "dst": "10.3.20.10/32", "port": null, "protocol": "icmp", "src": "10.3.40.0/24"}
+Retry PUT /api/v1/vlans/140: HTTP 429
+Retry DELETE /api/v1/vlans/99: HTTP 429
+Retry POST /api/v1/acl/entries: HTTP 429
+MATCH: VLANs and ordered ACL match intent; VLAN 1 preserved.
+[exit 0]
+
+$ python3 sync.py intent.yaml
+VALID: intent.yaml; YANG gate passed.
+PLAN: 0 change(s)
+MATCH: VLANs and ordered ACL match intent; VLAN 1 preserved.
+[exit 0]
+
+Applied writes: 14; second-run additional writes: 0.

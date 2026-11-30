@@ -1,0 +1,533 @@
+[
+  {
+    "case": "Tool version: pyang",
+    "command": [
+      "pyang",
+      "--version"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Tool version: yanglint",
+    "command": [
+      "yanglint",
+      "--version"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 1: real interface tree",
+    "command": [
+      "pyang",
+      "-f",
+      "tree",
+      "/usr/local/share/yang/modules/ietf/ietf-interfaces.yang"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 1: IANA Ethernet identity",
+    "command": [
+      "python3",
+      "-c",
+      "from pathlib import Path; p=Path('/usr/local/share/yang/modules/iana/iana-if-type.yang'); lines=p.read_text().splitlines(); print('\\n'.join(f'{i+1}: {s}' for i,s in enumerate(lines) if 'identity ethernetCsmacd' in s))"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 2: IP augment tree",
+    "command": [
+      "pyang",
+      "-f",
+      "tree",
+      "/usr/local/share/yang/modules/ietf/ietf-ip.yang"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 2: address subtree",
+    "command": [
+      "pyang",
+      "-f",
+      "tree",
+      "--tree-path",
+      "/interfaces/interface/ipv4/address",
+      "/usr/local/share/yang/modules/ietf/ietf-interfaces.yang",
+      "/usr/local/share/yang/modules/ietf/ietf-ip.yang"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 3: personalised interfaces",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      "/usr/local/share/yang/modules",
+      "/usr/local/share/yang/modules/ietf/ietf-interfaces.yang",
+      "/usr/local/share/yang/modules/ietf/ietf-ip.yang",
+      "/usr/local/share/yang/modules/iana/iana-if-type.yang",
+      "interfaces.json"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 3: reject prefix-33",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      "/usr/local/share/yang/modules",
+      "/usr/local/share/yang/modules/ietf/ietf-interfaces.yang",
+      "/usr/local/share/yang/modules/ietf/ietf-ip.yang",
+      "/usr/local/share/yang/modules/iana/iana-if-type.yang",
+      "scratch/interfaces-prefix-33.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 3: reject identity",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      "/usr/local/share/yang/modules",
+      "/usr/local/share/yang/modules/ietf/ietf-interfaces.yang",
+      "/usr/local/share/yang/modules/ietf/ietf-ip.yang",
+      "/usr/local/share/yang/modules/iana/iana-if-type.yang",
+      "scratch/interfaces-identity.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 3: reject address",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      "/usr/local/share/yang/modules",
+      "/usr/local/share/yang/modules/ietf/ietf-interfaces.yang",
+      "/usr/local/share/yang/modules/ietf/ietf-ip.yang",
+      "/usr/local/share/yang/modules/iana/iana-if-type.yang",
+      "scratch/interfaces-address.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 3: reject missing-name",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      "/usr/local/share/yang/modules",
+      "/usr/local/share/yang/modules/ietf/ietf-interfaces.yang",
+      "/usr/local/share/yang/modules/ietf/ietf-ip.yang",
+      "/usr/local/share/yang/modules/iana/iana-if-type.yang",
+      "scratch/interfaces-missing-name.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 4: strict VLAN module",
+    "command": [
+      "pyang",
+      "--strict",
+      "example-vlans.yang"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 4: VLAN tree",
+    "command": [
+      "pyang",
+      "-f",
+      "tree",
+      "example-vlans.yang"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 4: good VLAN data",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "example-vlans.yang",
+      "vlans-good.json"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 4: reject vlans-bad-name.json",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "example-vlans.yang",
+      "vlans-bad-name.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 4: reject vlans-bad-port.json",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "example-vlans.yang",
+      "vlans-bad-port.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 4: reject vlans-bad-range.json",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "example-vlans.yang",
+      "vlans-bad-range.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 4: reject vlans-bad-voice.json",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "example-vlans.yang",
+      "vlans-bad-voice.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 5: strict Wi-Fi initial module",
+    "command": [
+      "pyang",
+      "--strict",
+      "old/example-wifi.yang"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 5: initial Wi-Fi tree",
+    "command": [
+      "pyang",
+      "-f",
+      "tree",
+      "old/example-wifi.yang"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 5: strict submitted Wi-Fi module",
+    "command": [
+      "pyang",
+      "--strict",
+      "example-wifi.yang"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 5: good Wi-Fi data",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "example-wifi.yang",
+      "wifi-good.json"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 5: reject wifi-bad-1.json",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "example-wifi.yang",
+      "wifi-bad-1.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 5: reject wifi-bad-2.json",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "example-wifi.yang",
+      "wifi-bad-2.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 6: VLAN state rejected as config",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "example-vlans.yang",
+      "vlans-state.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 6: VLAN state accepted as all data",
+    "command": [
+      "yanglint",
+      "example-vlans.yang",
+      "vlans-state.json"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 6: interfaces incomplete as all data",
+    "command": [
+      "yanglint",
+      "-p",
+      "/usr/local/share/yang/modules",
+      "/usr/local/share/yang/modules/ietf/ietf-interfaces.yang",
+      "/usr/local/share/yang/modules/ietf/ietf-ip.yang",
+      "/usr/local/share/yang/modules/iana/iana-if-type.yang",
+      "interfaces.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 6: clients rejected as config",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "example-wifi.yang",
+      "wifi-clients.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 6: clients accepted as all data",
+    "command": [
+      "yanglint",
+      "example-wifi.yang",
+      "wifi-clients.json"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 7: optional max-clients compatible",
+    "command": [
+      "pyang",
+      "-P",
+      ".",
+      "--check-update-from",
+      "old/example-wifi.yang",
+      "example-wifi.yang"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 7: update check mandatory",
+    "command": [
+      "pyang",
+      "-p",
+      ".",
+      "-P",
+      ".",
+      "--check-update-from",
+      "old/example-wifi.yang",
+      "scratch/wifi-mandatory/example-wifi.yang"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 7: update check removed",
+    "command": [
+      "pyang",
+      "-p",
+      ".",
+      "-P",
+      ".",
+      "--check-update-from",
+      "old/example-wifi.yang",
+      "scratch/wifi-removed/example-wifi.yang"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 7: update check length",
+    "command": [
+      "pyang",
+      "-p",
+      ".",
+      "-P",
+      ".",
+      "--check-update-from",
+      "old/example-wifi.yang",
+      "scratch/wifi-length/example-wifi.yang"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 7: old model accepts open network without passphrase",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      ".",
+      "old/example-wifi.yang",
+      "wifi-good.json"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 7: mandatory change rejects old data",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      ".",
+      "scratch/wifi-mandatory/example-wifi.yang",
+      "wifi-good.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 7: old model accepts hidden",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      ".",
+      "old/example-wifi.yang",
+      "scratch/wifi-hidden.json"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 7: removed leaf rejects old data",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      ".",
+      "scratch/wifi-removed/example-wifi.yang",
+      "scratch/wifi-hidden.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  },
+  {
+    "case": "Step 7: old model accepts eight-character passphrase",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      ".",
+      "old/example-wifi.yang",
+      "scratch/wifi-eight.json"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
+    "case": "Step 7: narrowed length rejects old data",
+    "command": [
+      "yanglint",
+      "-t",
+      "config",
+      "-p",
+      ".",
+      "scratch/wifi-length/example-wifi.yang",
+      "scratch/wifi-eight.json"
+    ],
+    "exit": 1,
+    "expected_accept": false,
+    "passed": true
+  }
+]

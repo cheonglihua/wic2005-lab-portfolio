@@ -1,0 +1,35 @@
+$ sh run_tests.sh
+ok    bad-action-missing.yaml                       Mandatory node "action" instance does not exist. (/wic2005-intent:intent/acl[description='
+ok    bad-description-empty.yaml                    Unsatisfied length - string "" length is not allowed. (/wic2005-intent:intent/acl/descript
+ok    bad-description-missing.yaml                  List instance is missing its key "description". (/wic2005-intent:intent/acl) (line 67)
+ok    bad-destination-missing.yaml                  Mandatory node "dst" instance does not exist. (/wic2005-intent:intent/acl[description='man
+ok    bad-destination-outside-block.yaml            Unsatisfied pattern - "10.4.40.0/24" does not conform to "10\.3\.[0-9]{1,3}\.[0-9]{1,3}/(1
+ok    bad-duplicate-description.yaml                Duplicate instance of "acl". (/wic2005-intent:intent/acl[description='guests-deny-admin-ss
+ok    bad-duplicate-vlan.yaml                       Duplicate instance of "vlans". (/wic2005-intent:intent/vlans[id='110']) (line 70)
+ok    bad-no-deny.yaml                              The intent needs at least one deny ACL entry. (/wic2005-intent:intent)
+ok    bad-no-permit.yaml                            The intent needs at least one permit ACL entry. (/wic2005-intent:intent)
+ok    bad-no-port.yaml                              The intent needs at least one ACL entry with a port. (/wic2005-intent:intent)
+ok    bad-port-65536.yaml                           Value "65536" is out of type uint16 min/max bounds. (/wic2005-intent:intent/acl[descriptio
+ok    bad-port-on-any.yaml                          When condition "../protocol = 'tcp' or ../protocol = 'udp'" not satisfied. (/wic2005-inten
+ok    bad-port-on-icmp.yaml                         When condition "../protocol = 'tcp' or ../protocol = 'udp'" not satisfied. (/wic2005-inten
+ok    bad-port-with-default-any.yaml                When condition "../protocol = 'tcp' or ../protocol = 'udp'" not satisfied. (/wic2005-inten
+ok    bad-port-zero.yaml                            Unsatisfied range - value "0" is out of the allowed range. (/wic2005-intent:intent/acl[des
+ok    bad-prefix-length-missing.yaml                Unsatisfied pattern - "10.3.30.5" does not conform to "(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-
+ok    bad-prefix-octet.yaml                         Unsatisfied pattern - "10.3.30.300/32" does not conform to "(([0-9]|[1-9][0-9]|1[0-9][0-9]
+ok    bad-prefix-too-broad.yaml                     Unsatisfied pattern - "10.3.0.0/15" does not conform to "10\.3\.[0-9]{1,3}\.[0-9]{1,3}/(1[
+ok    bad-protocol.yaml                             Invalid enumeration value "gre". (/wic2005-intent:intent/acl[description='management-allow
+ok    bad-source-missing.yaml                       Mandatory node "src" instance does not exist. (/wic2005-intent:intent/acl[description='man
+ok    bad-source-outside-block.yaml                 Unsatisfied pattern - "10.4.30.0/24" does not conform to "10\.3\.[0-9]{1,3}\.[0-9]{1,3}/(1
+ok    bad-too-few-acls.yaml                         Too few "acl" instances. (/wic2005-intent:intent/acl[description='sensors-allow-internal-d
+ok    bad-too-few-vlans.yaml                        Too few "vlans" instances. (/wic2005-intent:intent/vlans[id='150'])
+ok    bad-vlan-1.yaml                               Unsatisfied range - value "1" is out of the allowed range. (/wic2005-intent:intent/vlans/i
+ok    bad-vlan-4095.yaml                            Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:intent/vlan
+ok    bad-vlan-name-characters.yaml                 Unsatisfied pattern - "Guest WiFi" does not conform to "[A-Za-z0-9_-]+". (/wic2005-intent:
+ok    bad-vlan-name-empty.yaml                      Unsatisfied length - string "" length is not allowed. (/wic2005-intent:intent/vlans[id='11
+ok    bad-vlan-name-long.yaml                       Unsatisfied length - string "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" length is not allowed. (/w
+ok    bad-vlan-name-missing.yaml                    Mandatory node "name" instance does not exist. (/wic2005-intent:intent/vlans[id='110'])
+ok    good-log.yaml                                 
+ok    good.yaml                                     
+All tests behaved as expected.
+[exit 0]
+

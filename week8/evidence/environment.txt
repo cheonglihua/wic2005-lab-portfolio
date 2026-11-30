@@ -1,0 +1,24 @@
+AI-assisted execution in the user's local Docker environment.
+$ python3 --version
+Python 3.12.16
+[exit 0]
+
+$ pyang --version
+pyang 2.7.1
+[exit 0]
+
+$ yanglint --version
+yanglint 3.12.2
+[exit 0]
+
+$ pip freeze
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.20
+lxml==6.2.1
+pyang==2.7.1
+PyYAML==6.0.4
+requests==2.34.2
+urllib3==2.8.0
+[exit 0]
+

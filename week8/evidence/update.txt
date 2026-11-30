@@ -1,0 +1,9 @@
+$ pyang -P /usr/local/share/yang/modules/ietf --check-update-from old/wic2005-intent.yang wic2005-intent.yang
+[exit 0]
+
+COMPATIBLE
+
+$ pyang -P /usr/local/share/yang/modules/ietf --check-update-from old/wic2005-intent.yang scratch/wic2005-intent.yang
+scratch/wic2005-intent.yang:53: error: the leaf 'name', defined at old/wic2005-intent.yang:59 is illegally removed
+[exit 1]
+

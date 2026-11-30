@@ -1,0 +1,24 @@
+$ pyang --strict wic2005-intent.yang
+[exit 0]
+
+$ pyang -f tree wic2005-intent.yang
+module: wic2005-intent
+  +--rw intent
+     +--rw student_id_last4    string
+     +--rw vlans* [id]
+     |  +--rw id      uint16
+     |  +--rw name    string
+     +--rw acl* [description]
+        +--rw description    string
+        +--rw action         enumeration
+        +--rw src            owner-prefix
+        +--rw dst            owner-prefix
+        +--rw protocol?      enumeration
+        +--rw port?          inet:port-number
+        +--rw log?           boolean
+[exit 0]
+
+$ python3 validate.py intent.yaml --emit-json intent.json
+VALID: intent.yaml matches wic2005-intent.yang
+[exit 0]
+

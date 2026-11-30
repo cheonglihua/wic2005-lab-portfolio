@@ -1,0 +1,389 @@
+Week 8 practice Steps 1-7: actual outputs captured by record_practice.py.
+Execution was automated by ChatGPT / Codex; this is not a claim of manual student execution.
+
+== Tool version: pyang ==
+$ pyang --version
+pyang 2.7.1
+exit=0; expected=accept; PASS
+
+== Tool version: yanglint ==
+$ yanglint --version
+yanglint 3.12.2
+exit=0; expected=accept; PASS
+
+== Step 1: real interface tree ==
+$ pyang -f tree /usr/local/share/yang/modules/ietf/ietf-interfaces.yang
+module: ietf-interfaces
+  +--rw interfaces
+  |  +--rw interface* [name]
+  |     +--rw name                        string
+  |     +--rw description?                string
+  |     +--rw type                        identityref
+  |     +--rw enabled?                    boolean
+  |     +--rw link-up-down-trap-enable?   enumeration {if-mib}?
+  |     +--ro admin-status                enumeration {if-mib}?
+  |     +--ro oper-status                 enumeration
+  |     +--ro last-change?                yang:date-and-time
+  |     +--ro if-index                    int32 {if-mib}?
+  |     +--ro phys-address?               yang:phys-address
+  |     +--ro higher-layer-if*            interface-ref
+  |     +--ro lower-layer-if*             interface-ref
+  |     +--ro speed?                      yang:gauge64
+  |     +--ro statistics
+  |        +--ro discontinuity-time    yang:date-and-time
+  |        +--ro in-octets?            yang:counter64
+  |        +--ro in-unicast-pkts?      yang:counter64
+  |        +--ro in-broadcast-pkts?    yang:counter64
+  |        +--ro in-multicast-pkts?    yang:counter64
+  |        +--ro in-discards?          yang:counter32
+  |        +--ro in-errors?            yang:counter32
+  |        +--ro in-unknown-protos?    yang:counter32
+  |        +--ro out-octets?           yang:counter64
+  |        +--ro out-unicast-pkts?     yang:counter64
+  |        +--ro out-broadcast-pkts?   yang:counter64
+  |        +--ro out-multicast-pkts?   yang:counter64
+  |        +--ro out-discards?         yang:counter32
+  |        +--ro out-errors?           yang:counter32
+  x--ro interfaces-state
+     x--ro interface* [name]
+        x--ro name               string
+        x--ro type               identityref
+        x--ro admin-status       enumeration {if-mib}?
+        x--ro oper-status        enumeration
+        x--ro last-change?       yang:date-and-time
+        x--ro if-index           int32 {if-mib}?
+        x--ro phys-address?      yang:phys-address
+        x--ro higher-layer-if*   interface-state-ref
+        x--ro lower-layer-if*    interface-state-ref
+        x--ro speed?             yang:gauge64
+        x--ro statistics
+           x--ro discontinuity-time    yang:date-and-time
+           x--ro in-octets?            yang:counter64
+           x--ro in-unicast-pkts?      yang:counter64
+           x--ro in-broadcast-pkts?    yang:counter64
+           x--ro in-multicast-pkts?    yang:counter64
+           x--ro in-discards?          yang:counter32
+           x--ro in-errors?            yang:counter32
+           x--ro in-unknown-protos?    yang:counter32
+           x--ro out-octets?           yang:counter64
+           x--ro out-unicast-pkts?     yang:counter64
+           x--ro out-broadcast-pkts?   yang:counter64
+           x--ro out-multicast-pkts?   yang:counter64
+           x--ro out-discards?         yang:counter32
+           x--ro out-errors?           yang:counter32
+exit=0; expected=accept; PASS
+
+== Step 1: IANA Ethernet identity ==
+$ python3 -c 'from pathlib import Path; p=Path('"'"'/usr/local/share/yang/modules/iana/iana-if-type.yang'"'"'); lines=p.read_text().splitlines(); print('"'"'\n'"'"'.join(f'"'"'{i+1}: {s}'"'"' for i,s in enumerate(lines) if '"'"'identity ethernetCsmacd'"'"' in s))'
+163:   identity ethernetCsmacd {
+exit=0; expected=accept; PASS
+
+== Step 2: IP augment tree ==
+$ pyang -f tree /usr/local/share/yang/modules/ietf/ietf-ip.yang
+module: ietf-ip
+
+  augment /if:interfaces/if:interface:
+    +--rw ipv4!
+    |  +--rw enabled?      boolean
+    |  +--rw forwarding?   boolean
+    |  +--rw mtu?          uint16
+    |  +--rw address* [ip]
+    |  |  +--rw ip                     inet:ipv4-address-no-zone
+    |  |  +--rw (subnet)
+    |  |  |  +--:(prefix-length)
+    |  |  |  |  +--rw prefix-length?   uint8
+    |  |  |  +--:(netmask)
+    |  |  |     +--rw netmask?         yang:dotted-quad {ipv4-non-contiguous-netmasks}?
+    |  |  +--ro origin?                ip-address-origin
+    |  +--rw neighbor* [ip]
+    |     +--rw ip                    inet:ipv4-address-no-zone
+    |     +--rw link-layer-address    yang:phys-address
+    |     +--ro origin?               neighbor-origin
+    +--rw ipv6!
+       +--rw enabled?                     boolean
+       +--rw forwarding?                  boolean
+       +--rw mtu?                         uint32
+       +--rw address* [ip]
+       |  +--rw ip               inet:ipv6-address-no-zone
+       |  +--rw prefix-length    uint8
+       |  +--ro origin?          ip-address-origin
+       |  +--ro status?          enumeration
+       +--rw neighbor* [ip]
+       |  +--rw ip                    inet:ipv6-address-no-zone
+       |  +--rw link-layer-address    yang:phys-address
+       |  +--ro origin?               neighbor-origin
+       |  +--ro is-router?            empty
+       |  +--ro state?                enumeration
+       +--rw dup-addr-detect-transmits?   uint32
+       +--rw autoconf
+          +--rw create-global-addresses?        boolean
+          +--rw create-temporary-addresses?     boolean {ipv6-privacy-autoconf}?
+          +--rw temporary-valid-lifetime?       uint32 {ipv6-privacy-autoconf}?
+          +--rw temporary-preferred-lifetime?   uint32 {ipv6-privacy-autoconf}?
+  augment /if:interfaces-state/if:interface:
+    x--ro ipv4!
+    |  x--ro forwarding?   boolean
+    |  x--ro mtu?          uint16
+    |  x--ro address* [ip]
+    |  |  x--ro ip                     inet:ipv4-address-no-zone
+    |  |  x--ro (subnet)?
+    |  |  |  x--:(prefix-length)
+    |  |  |  |  x--ro prefix-length?   uint8
+    |  |  |  x--:(netmask)
+    |  |  |     x--ro netmask?         yang:dotted-quad {ipv4-non-contiguous-netmasks}?
+    |  |  x--ro origin?                ip-address-origin
+    |  x--ro neighbor* [ip]
+    |     x--ro ip                    inet:ipv4-address-no-zone
+    |     x--ro link-layer-address?   yang:phys-address
+    |     x--ro origin?               neighbor-origin
+    x--ro ipv6!
+       x--ro forwarding?   boolean
+       x--ro mtu?          uint32
+       x--ro address* [ip]
+       |  x--ro ip               inet:ipv6-address-no-zone
+       |  x--ro prefix-length    uint8
+       |  x--ro origin?          ip-address-origin
+       |  x--ro status?          enumeration
+       x--ro neighbor* [ip]
+          x--ro ip                    inet:ipv6-address-no-zone
+          x--ro link-layer-address?   yang:phys-address
+          x--ro origin?               neighbor-origin
+          x--ro is-router?            empty
+          x--ro state?                enumeration
+exit=0; expected=accept; PASS
+
+== Step 2: address subtree ==
+$ pyang -f tree --tree-path /interfaces/interface/ipv4/address /usr/local/share/yang/modules/ietf/ietf-interfaces.yang /usr/local/share/yang/modules/ietf/ietf-ip.yang
+module: ietf-interfaces
+  +--rw interfaces
+     +--rw interface* [name]
+        +--rw ip:ipv4!
+           +--rw ip:address* [ip]
+              +--rw ip:ip                     inet:ipv4-address-no-zone
+              +--rw (ip:subnet)
+              |  +--:(ip:prefix-length)
+              |  |  +--rw ip:prefix-length?   uint8
+              |  +--:(ip:netmask)
+              |     +--rw ip:netmask?         yang:dotted-quad {ipv4-non-contiguous-netmasks}?
+              +--ro ip:origin?                ip-address-origin
+exit=0; expected=accept; PASS
+
+== Step 3: personalised interfaces ==
+$ yanglint -t config -p /usr/local/share/yang/modules /usr/local/share/yang/modules/ietf/ietf-interfaces.yang /usr/local/share/yang/modules/ietf/ietf-ip.yang /usr/local/share/yang/modules/iana/iana-if-type.yang interfaces.json
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 3: reject prefix-33 ==
+$ yanglint -t config -p /usr/local/share/yang/modules /usr/local/share/yang/modules/ietf/ietf-interfaces.yang /usr/local/share/yang/modules/ietf/ietf-ip.yang /usr/local/share/yang/modules/iana/iana-if-type.yang scratch/interfaces-prefix-33.json
+libyang err : Unsatisfied range - value "33" is out of the allowed range. (/ietf-interfaces:interfaces/interface[name='eth1']/ietf-ip:ipv4/address[ip='10.3.1.1']/prefix-length) (line 14)
+libyang err : Mandatory choice "subnet" data do not exist. (/ietf-interfaces:interfaces/interface[name='eth1']/ietf-ip:ipv4/address[ip='10.3.1.1'])
+YANGLINT[E]: Failed to parse input data file "scratch/interfaces-prefix-33.json".
+exit=1; expected=reject; PASS
+
+== Step 3: reject identity ==
+$ yanglint -t config -p /usr/local/share/yang/modules /usr/local/share/yang/modules/ietf/ietf-interfaces.yang /usr/local/share/yang/modules/ietf/ietf-ip.yang /usr/local/share/yang/modules/iana/iana-if-type.yang scratch/interfaces-identity.json
+libyang err : Invalid identityref "iana-if-type:ethernet" value - identity not found in module "iana-if-type". (/ietf-interfaces:interfaces/interface[name='eth1']/type) (line 7)
+libyang err : Mandatory node "type" instance does not exist. (/ietf-interfaces:interfaces/interface[name='eth1'])
+YANGLINT[E]: Failed to parse input data file "scratch/interfaces-identity.json".
+exit=1; expected=reject; PASS
+
+== Step 3: reject address ==
+$ yanglint -t config -p /usr/local/share/yang/modules /usr/local/share/yang/modules/ietf/ietf-interfaces.yang /usr/local/share/yang/modules/ietf/ietf-ip.yang /usr/local/share/yang/modules/iana/iana-if-type.yang scratch/interfaces-address.json
+libyang err : Failed to convert IPv4 address "10.3.1.300". (/ietf-interfaces:interfaces/interface[name='eth1']/ietf-ip:ipv4/address/ip) (line 12)
+libyang err : List instance is missing its key "ip". (/ietf-interfaces:interfaces/interface[name='eth1']/ietf-ip:ipv4/address) (line 15)
+YANGLINT[E]: Failed to parse input data file "scratch/interfaces-address.json".
+exit=1; expected=reject; PASS
+
+== Step 3: reject missing-name ==
+$ yanglint -t config -p /usr/local/share/yang/modules /usr/local/share/yang/modules/ietf/ietf-interfaces.yang /usr/local/share/yang/modules/ietf/ietf-ip.yang /usr/local/share/yang/modules/iana/iana-if-type.yang scratch/interfaces-missing-name.json
+libyang err : List instance is missing its key "name". (/ietf-interfaces:interfaces/interface) (line 29)
+YANGLINT[E]: Failed to parse input data file "scratch/interfaces-missing-name.json".
+exit=1; expected=reject; PASS
+
+== Step 4: strict VLAN module ==
+$ pyang --strict example-vlans.yang
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 4: VLAN tree ==
+$ pyang -f tree example-vlans.yang
+module: example-vlans
+  +--rw vlans
+  |  +--rw vlan* [id]
+  |     +--rw id              vlan-id
+  |     +--rw name            string
+  |     +--rw purpose?        enumeration
+  |     +--rw qos-priority?   uint8
+  |     +--ro member-count?   uint32
+  +--rw ports
+     +--rw port* [name]
+        +--rw name           string
+        +--rw enabled?       boolean
+        +--rw access-vlan?   -> /vlans/vlan/id
+        +--rw trunk-vlans*   vlan-id
+        +--ro oper-status?   enumeration
+exit=0; expected=accept; PASS
+
+== Step 4: good VLAN data ==
+$ yanglint -t config example-vlans.yang vlans-good.json
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 4: reject vlans-bad-name.json ==
+$ yanglint -t config example-vlans.yang vlans-bad-name.json
+libyang err : Unsatisfied pattern - "Guest WiFi" does not conform to "[a-z][a-z0-9-]*". (/example-vlans:vlans/vlan[id='30']/name) (line 17)
+libyang err : Mandatory node "name" instance does not exist. (/example-vlans:vlans/vlan[id='30'])
+YANGLINT[E]: Failed to parse input data file "vlans-bad-name.json".
+exit=1; expected=reject; PASS
+
+== Step 4: reject vlans-bad-port.json ==
+$ yanglint -t config example-vlans.yang vlans-bad-port.json
+libyang err : Invalid leafref value "30" - no target instance "/vl:vlans/vl:vlan/vl:id" with the same value. (/example-vlans:ports/port[name='eth1']/access-vlan)
+YANGLINT[E]: Failed to parse input data file "vlans-bad-port.json".
+exit=1; expected=reject; PASS
+
+== Step 4: reject vlans-bad-range.json ==
+$ yanglint -t config example-vlans.yang vlans-bad-range.json
+libyang err : Unsatisfied range - value "5000" is out of the allowed range. (/example-vlans:vlans/vlan/id) (line 15)
+libyang err : List instance is missing its key "id". (/example-vlans:vlans/vlan) (line 18)
+YANGLINT[E]: Failed to parse input data file "vlans-bad-range.json".
+exit=1; expected=reject; PASS
+
+== Step 4: reject vlans-bad-voice.json ==
+$ yanglint -t config example-vlans.yang vlans-bad-voice.json
+libyang err : A voice VLAN needs a qos-priority. (/example-vlans:vlans/vlan[id='20'])
+YANGLINT[E]: Failed to parse input data file "vlans-bad-voice.json".
+exit=1; expected=reject; PASS
+
+== Step 5: strict Wi-Fi initial module ==
+$ pyang --strict old/example-wifi.yang
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 5: initial Wi-Fi tree ==
+$ pyang -f tree old/example-wifi.yang
+module: example-wifi
+  +--rw wifi
+     +--rw network* [ssid]
+        +--rw ssid          string
+        +--rw vlan          -> /vl:vlans/vlan/id
+        +--rw security?     enumeration
+        +--rw passphrase?   string
+        +--rw bands*        enumeration
+        +--rw hidden?       boolean
+        +--ro clients?      uint32
+exit=0; expected=accept; PASS
+
+== Step 5: strict submitted Wi-Fi module ==
+$ pyang --strict example-wifi.yang
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 5: good Wi-Fi data ==
+$ yanglint -t config example-wifi.yang wifi-good.json
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 5: reject wifi-bad-1.json ==
+$ yanglint -t config example-wifi.yang wifi-bad-1.json
+libyang err : A secured Wi-Fi network needs a passphrase. (/example-wifi:wifi/network[ssid='Staff'])
+YANGLINT[E]: Failed to parse input data file "wifi-bad-1.json".
+exit=1; expected=reject; PASS
+
+== Step 5: reject wifi-bad-2.json ==
+$ yanglint -t config example-wifi.yang wifi-bad-2.json
+libyang err : Invalid leafref value "999" - no target instance "/vl:vlans/vl:vlan/vl:id" with the same value. (/example-wifi:wifi/network[ssid='Cafe-Guest']/vlan)
+YANGLINT[E]: Failed to parse input data file "wifi-bad-2.json".
+exit=1; expected=reject; PASS
+
+== Step 6: VLAN state rejected as config ==
+$ yanglint -t config example-vlans.yang vlans-state.json
+libyang err : Unexpected data state node "member-count" found. (/example-vlans:vlans/vlan[id='10']/member-count) (line 7)
+libyang err : Unexpected data state node "oper-status" found. (/example-vlans:ports/port[name='eth1']/oper-status) (line 22)
+YANGLINT[E]: Failed to parse input data file "vlans-state.json".
+exit=1; expected=reject; PASS
+
+== Step 6: VLAN state accepted as all data ==
+$ yanglint example-vlans.yang vlans-state.json
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 6: interfaces incomplete as all data ==
+$ yanglint -p /usr/local/share/yang/modules /usr/local/share/yang/modules/ietf/ietf-interfaces.yang /usr/local/share/yang/modules/ietf/ietf-ip.yang /usr/local/share/yang/modules/iana/iana-if-type.yang interfaces.json
+libyang err : Mandatory node "admin-status" instance does not exist. (/ietf-interfaces:interfaces/interface[name='eth1'])
+libyang err : Mandatory node "oper-status" instance does not exist. (/ietf-interfaces:interfaces/interface[name='eth1'])
+libyang err : Mandatory node "if-index" instance does not exist. (/ietf-interfaces:interfaces/interface[name='eth1'])
+libyang err : Mandatory node "discontinuity-time" instance does not exist. (/ietf-interfaces:interfaces/interface[name='eth1']/statistics)
+libyang err : Mandatory node "admin-status" instance does not exist. (/ietf-interfaces:interfaces/interface[name='lo0'])
+libyang err : Mandatory node "oper-status" instance does not exist. (/ietf-interfaces:interfaces/interface[name='lo0'])
+libyang err : Mandatory node "if-index" instance does not exist. (/ietf-interfaces:interfaces/interface[name='lo0'])
+libyang err : Mandatory node "discontinuity-time" instance does not exist. (/ietf-interfaces:interfaces/interface[name='lo0']/statistics)
+YANGLINT[E]: Failed to parse input data file "interfaces.json".
+exit=1; expected=reject; PASS
+
+== Step 6: clients rejected as config ==
+$ yanglint -t config example-wifi.yang wifi-clients.json
+libyang err : Unexpected data state node "clients" found. (/example-wifi:wifi/network[ssid='Cafe-Guest']/clients) (line 24)
+YANGLINT[E]: Failed to parse input data file "wifi-clients.json".
+exit=1; expected=reject; PASS
+
+== Step 6: clients accepted as all data ==
+$ yanglint example-wifi.yang wifi-clients.json
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 7: optional max-clients compatible ==
+$ pyang -P . --check-update-from old/example-wifi.yang example-wifi.yang
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 7: update check mandatory ==
+$ pyang -p . -P . --check-update-from old/example-wifi.yang scratch/wifi-mandatory/example-wifi.yang
+scratch/wifi-mandatory/example-wifi.yang:48: error: the mandatory 'true' is illegally added
+exit=1; expected=reject; PASS
+
+== Step 7: update check removed ==
+$ pyang -p . -P . --check-update-from old/example-wifi.yang scratch/wifi-removed/example-wifi.yang
+scratch/wifi-removed/example-wifi.yang:23: error: the leaf 'hidden', defined at old/example-wifi.yang:57 is illegally removed
+exit=1; expected=reject; PASS
+
+== Step 7: update check length ==
+$ pyang -p . -P . --check-update-from old/example-wifi.yang scratch/wifi-length/example-wifi.yang
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 7: old model accepts open network without passphrase ==
+$ yanglint -t config -p . old/example-wifi.yang wifi-good.json
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 7: mandatory change rejects old data ==
+$ yanglint -t config -p . scratch/wifi-mandatory/example-wifi.yang wifi-good.json
+libyang err : Mandatory node "passphrase" instance does not exist. (/example-wifi:wifi/network[ssid='Cafe-Guest'])
+YANGLINT[E]: Failed to parse input data file "wifi-good.json".
+exit=1; expected=reject; PASS
+
+== Step 7: old model accepts hidden ==
+$ yanglint -t config -p . old/example-wifi.yang scratch/wifi-hidden.json
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 7: removed leaf rejects old data ==
+$ yanglint -t config -p . scratch/wifi-removed/example-wifi.yang scratch/wifi-hidden.json
+libyang err : Node "hidden" not found as a child of "network" node. (/example-wifi:wifi/network[ssid='Cafe-Guest']) (line 24)
+YANGLINT[E]: Failed to parse input data file "scratch/wifi-hidden.json".
+exit=1; expected=reject; PASS
+
+== Step 7: old model accepts eight-character passphrase ==
+$ yanglint -t config -p . old/example-wifi.yang scratch/wifi-eight.json
+(no output)
+exit=0; expected=accept; PASS
+
+== Step 7: narrowed length rejects old data ==
+$ yanglint -t config -p . scratch/wifi-length/example-wifi.yang scratch/wifi-eight.json
+libyang err : Unsatisfied length - string "eight888" length is not allowed. (/example-wifi:wifi/network[ssid='Staff']/passphrase) (line 28)
+libyang err : A secured Wi-Fi network needs a passphrase. (/example-wifi:wifi/network[ssid='Staff'])
+YANGLINT[E]: Failed to parse input data file "scratch/wifi-eight.json".
+exit=1; expected=reject; PASS
+
+Summary: 39/39 assertions passed.
