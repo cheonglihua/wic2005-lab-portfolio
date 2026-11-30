@@ -257,6 +257,3 @@ also ran validation checks in Docker. The final design choices, reviewing
 and rerunning the work, and explaining the submitted results remain my
 responsibility under the
 [course AI-use policy](https://firdaussahran.github.io/wic2005/#ai-use).
-
-The separate practice notes are AI-generated study examples; in-class
-exercises follow the course's Level 2 (Limited) policy.
