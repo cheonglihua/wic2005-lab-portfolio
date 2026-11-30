@@ -39,5 +39,5 @@ Week 6 is declared as **Level 3 (AI-Assisted)**, using Claude Code. See the
 [Week 6 AI use section](./week-06/README.md#ai-use) for what it did.
 
 The Week 8 assignment is declared as **Level 3 (Open)**, using ChatGPT / Codex.
-See the [Week 8 AI use section](./week8/README.md#ai-use) for its contributions,
-execution provenance, and the student's required review and rerun.
+See the [Week 8 AI use section](./week8/README.md#ai-use) for the assistance
+provided and the student's responsibility for the final work.

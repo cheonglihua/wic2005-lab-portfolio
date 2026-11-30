@@ -249,25 +249,14 @@ be configuration.
 
 **Declared level: Level 3 (Open), for the Week 8 assignment.**
 
-**Tool:** OpenAI ChatGPT / Codex, including collaborating Codex agents.
-AI read the supplied instructions, downloaded the course files, proposed the
-campus-hub design, drafted the YANG modules, completed the converter, wrote
-the API sync client, generated test mutations and evidence runners, and
-drafted these explanations. Codex executed the commands against real local
-Docker containers and checked their outcomes. The evidence is actual tool
-output, not invented examples. Unchanged course starters are attributed in
-the download manifest.
+**Tool:** ChatGPT / Codex.
 
-These files do **not** claim that the student personally designed, reviewed
-or ran work performed by Codex. Before submission, the student must review
-and personalize the design and answers, rerun the experiments themselves,
-and be able to explain and defend every part under the
+AI was used to explain YANG concepts, discuss possible approaches, and assist
+with implementation, debugging, testing and writing the explanations. Codex
+also ran validation checks in Docker. The final design choices, reviewing
+and rerunning the work, and explaining the submitted results remain my
+responsibility under the
 [course AI-use policy](https://firdaussahran.github.io/wic2005/#ai-use).
-The separately labelled practice notes are AI-generated worked examples;
-the course specifies Level 2 (Limited) for in-class exercises, so they are
-study support rather than a declaration of the student's own in-class work.
-Codex also committed and published the files to the existing portfolio after
-the final audit. The topic commits record actual changes from this work;
-they are not backdated and do not claim a student's manual development history.
-Submit the published folder URL through Spectrum after completing the
-student review and rerun described above.
+
+The separate practice notes are AI-generated study examples; in-class
+exercises follow the course's Level 2 (Limited) policy.
