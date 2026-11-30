@@ -1,0 +1,74 @@
+module example-wifi {
+  yang-version 1.1;
+  namespace "urn:example:wifi";
+  prefix wf;
+
+  import example-vlans {
+    prefix vl;
+  }
+
+  description
+    "Wi-Fi configuration for Teras Hub, with reported client counts.";
+
+  revision 2026-12-01 {
+    description
+      "Add an optional maximum number of connected clients.";
+  }
+  revision 2026-11-30 {
+    description
+      "Initial Wi-Fi model.";
+  }
+
+  container wifi {
+    list network {
+      key "ssid";
+      must "security = 'open' or passphrase" {
+        error-message "A secured Wi-Fi network needs a passphrase.";
+      }
+      leaf ssid {
+        type string {
+          length "1..32";
+        }
+      }
+      leaf vlan {
+        type leafref {
+          path "/vl:vlans/vl:vlan/vl:id";
+        }
+        mandatory true;
+      }
+      leaf security {
+        type enumeration {
+          enum open;
+          enum wpa2-personal;
+          enum wpa3-personal;
+        }
+        default "wpa3-personal";
+      }
+      leaf passphrase {
+        type string {
+          length "8..63";
+        }
+      }
+      leaf-list bands {
+        type enumeration {
+          enum "2.4";
+          enum "5";
+          enum "6";
+        }
+        min-elements 1;
+        units "GHz";
+      }
+      leaf max-clients {
+        type uint16;
+        description
+          "Optional configured limit on connected clients.";
+      }
+      leaf clients {
+        config false;
+        type uint32;
+        description
+          "Number of devices currently connected, reported by the device.";
+      }
+    }
+  }
+}
