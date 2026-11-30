@@ -1,0 +1,16 @@
+name: wic2005-week8
+services:
+  yanglab:
+    build: .
+    command: sleep infinity
+    working_dir: /lab
+    volumes:
+      - .:/lab
+    depends_on:
+      - api
+  api:
+    image: python:3.12
+    command: python3 labapi.py --id 4903
+    working_dir: /lab
+    volumes:
+      - ./upstream/week-07:/lab:ro

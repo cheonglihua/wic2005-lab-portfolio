@@ -1,0 +1,81 @@
+{
+  "downloaded_on": "2026-11-30",
+  "note": "Client-local date. Original downloads preserved without modification.",
+  "files": [
+    {
+      "file": "upstream/week-07/intent.yaml",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-07/intent.yaml",
+      "sha256": "0ab316ace0ffc0f6c5964feaa232ea86499df7475f5c7f38efad59a64d1bf0dc"
+    },
+    {
+      "file": "upstream/week-07/inventory.py",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-07/inventory.py",
+      "sha256": "64c1be523051159df8d1ceb598a8dd113a255890abdba770737ec874c31a2efb"
+    },
+    {
+      "file": "upstream/week-07/labapi.py",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-07/labapi.py",
+      "sha256": "276b6832c0c816f482a730c300369c25bff5362149bc8977a5df8bcfc43840f0"
+    },
+    {
+      "file": "upstream/week-07/retry_naive.py",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-07/retry_naive.py",
+      "sha256": "82ade46d19247b79dfba2e362ccec678e4487bfe8d3e86c19de2e96ed44fa824"
+    },
+    {
+      "file": "upstream/week-08/example-vlans.yang",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/example-vlans.yang",
+      "sha256": "3396e651fbcc52862c749d6c1844b098df4f28bb03274bd7f318d8b31e49fe4f"
+    },
+    {
+      "file": "upstream/week-08/interfaces.json",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/interfaces.json",
+      "sha256": "fcb7e7851ed78160de339bcb020f3b2b78631ed91309addb1b3f7a9f80dcc724"
+    },
+    {
+      "file": "upstream/week-08/run_tests.sh",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/run_tests.sh",
+      "sha256": "2dcb52af41dd97a892f245e4c09b9c9d2fe5313d523c85b8e8d8358253b8fe26"
+    },
+    {
+      "file": "upstream/week-08/validate.py",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/validate.py",
+      "sha256": "ea416d5764c16f028e43661507a85a53add2be9f9f939202ef8f4a4a526def07"
+    },
+    {
+      "file": "upstream/week-08/vlans-bad-name.json",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/vlans-bad-name.json",
+      "sha256": "a7d3f6761d44f9e5668eda5b65a04eea1bf7765e4bb22f5420586b4069ab5a2b"
+    },
+    {
+      "file": "upstream/week-08/vlans-bad-port.json",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/vlans-bad-port.json",
+      "sha256": "1d94b49ba016f265c83c65c8a7f9052c535f8c61b8cf415dfb9b5cac7acbf904"
+    },
+    {
+      "file": "upstream/week-08/vlans-bad-range.json",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/vlans-bad-range.json",
+      "sha256": "90803b78f70595297514d878f8a188e969159924bee6920c5ff8768e67192768"
+    },
+    {
+      "file": "upstream/week-08/vlans-bad-voice.json",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/vlans-bad-voice.json",
+      "sha256": "eea3fc6a4fa1886329acff28ae8f36be561be1cc267209d67140dec71c632e65"
+    },
+    {
+      "file": "upstream/week-08/vlans-good.json",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/vlans-good.json",
+      "sha256": "1535f808fc4a7db18e51c69e21cba3d4cb18832e657b28413f6ae5a6492a5464"
+    },
+    {
+      "file": "upstream/week-08/vlans-state.json",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/vlans-state.json",
+      "sha256": "177bc02c5a73ea55241e0981ec0ffcd091ef963b8c2edb36c8694a47b0819c1c"
+    },
+    {
+      "file": "upstream/week-08/wifi-good.json",
+      "url": "https://firdaussahran.github.io/wic2005/labs/week-08/wifi-good.json",
+      "sha256": "491a83cfe5245a145e965efd0e5af8093d75e7900f79a0bf8e00d7ce6dce4097"
+    }
+  ]
+}
