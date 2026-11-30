@@ -108,6 +108,7 @@ def main():
         note("Execution was automated by ChatGPT / Codex; this is not a claim of manual student execution.")
         run("Tool version: pyang", ["pyang", "--version"])
         run("Tool version: yanglint", ["yanglint", "--version"])
+        run("Step 0: installed IETF modules", ["ls", str(MODULES / "ietf")], contains="ietf-interfaces.yang")
         run("Step 1: real interface tree", ["pyang", "-f", "tree", INTERFACES[0]], contains="interface* [name]")
         run("Step 1: IANA Ethernet identity", ["python3", "-c", "from pathlib import Path; p=Path('/usr/local/share/yang/modules/iana/iana-if-type.yang'); lines=p.read_text().splitlines(); print('\\n'.join(f'{i+1}: {s}' for i,s in enumerate(lines) if 'identity ethernetCsmacd' in s))"], contains="identity ethernetCsmacd")
         run("Step 2: IP augment tree", ["pyang", "-f", "tree", INTERFACES[1]])

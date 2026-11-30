@@ -24,7 +24,7 @@ docker compose -f week8/compose.yaml exec -T yanglab python3 record_practice.py
 [`record_practice.py`](record_practice.py) captures every command, its actual
 output and exit code in [`evidence/lab.txt`](evidence/lab.txt), and records
 structured results in [`evidence/lab-results.json`](evidence/lab-results.json).
-All **39 assertions passed** with `pyang 2.7.1` and `yanglint 3.12.2`.
+All **40 assertions passed** with `pyang 2.7.1` and `yanglint 3.12.2`.
 The deliberate failures are successful experiments: the runner checks that
 those commands reject their input. Scratch fixtures are generated separately,
 so every mistake starts from the original valid data.

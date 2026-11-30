@@ -1,0 +1,195 @@
+== repeated-token-refresh ==
+Token expired or invalid; logging in again.
+Retry GET /api/v1/vlans: HTTP 503
+Retry GET /api/v1/vlans: HTTP 503
+Token expired or invalid; logging in again.
+Controlled sequence 401,503,503,401,200 recovered; two refreshes.
+== chaos ==
+Real course API: chaos; ttl=600, rate=5, chaos={'lose_responses': 0.3, 'errors_503': 0.2}
+16:14:07 127.0.0.1 "POST /api/v1/auth/token HTTP/1.1" 200 -
+16:14:07 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 200 -
+16:14:07 127.0.0.1 "GET /api/v1/acl/entries HTTP/1.1" 200 -
+VALID: intent.yaml; YANG gate passed.
+PLAN: 14 change(s)
+  PUT /api/v1/vlans/110 {"id": 110, "name": "staff"}
+  PUT /api/v1/vlans/120 {"id": 120, "name": "applications"}
+  PUT /api/v1/vlans/130 {"id": 130, "name": "guests"}
+  PUT /api/v1/vlans/140 {"id": 140, "name": "management"}
+  PUT /api/v1/vlans/150 {"id": 150, "name": "iot_sensors"}
+  PUT /api/v1/vlans/160 {"id": 160, "name": "shared-services"}
+  DELETE /api/v1/vlans/10
+  DELETE /api/v1/vlans/20
+  DELETE /api/v1/vlans/99
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-admin-ssh", "dst": "10.3.40.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "staff-allow-app-https", "dst": "10.3.20.10/32", "port": 443, "protocol": "tcp", "src": "10.3.10.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "sensors-allow-internal-dns", "dst": "10.3.60.53/32", "port": 53, "protocol": "udp", "src": "10.3.50.0/24"}
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-campus", "dst": "10.3.0.0/16", "port": null, "protocol": "any", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "management-allow-app-ping", "dst": "10.3.20.10/32", "port": null, "protocol": "icmp", "src": "10.3.40.0/24"}
+DRY RUN: no configuration writes sent.
+[dry-run exit 0]
+16:14:08 127.0.0.1 "POST /api/v1/auth/token HTTP/1.1" 200 -
+16:14:08 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 503 -
+16:14:09 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 503 -
+16:14:11 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 200 -
+16:14:11 127.0.0.1 "GET /api/v1/acl/entries HTTP/1.1" 200 -
+16:14:12 127.0.0.1 "PUT /api/v1/vlans/110 HTTP/1.1" 503 -
+16:14:14 127.0.0.1 "PUT /api/v1/vlans/110 HTTP/1.1" 200 -
+16:14:14 127.0.0.1 "PUT /api/v1/vlans/120 HTTP/1.1" 503 -
+16:14:15 127.0.0.1 "PUT /api/v1/vlans/120 HTTP/1.1" 503 -
+16:14:17 127.0.0.1 "PUT /api/v1/vlans/120 HTTP/1.1" 201 -
+16:14:17 127.0.0.1 "PUT /api/v1/vlans/130 HTTP/1.1" 503 -
+16:14:18 127.0.0.1 "PUT /api/v1/vlans/130 HTTP/1.1" 201 -
+16:14:18 127.0.0.1 "PUT /api/v1/vlans/140 HTTP/1.1" 201 -
+16:14:18 127.0.0.1 "PUT /api/v1/vlans/150 HTTP/1.1" 201 -
+16:14:18 127.0.0.1 "PUT /api/v1/vlans/160 HTTP/1.1" 201 -
+16:14:18 127.0.0.1 "DELETE /api/v1/vlans/10 HTTP/1.1" 204 -
+16:14:18 127.0.0.1 "DELETE /api/v1/vlans/20 HTTP/1.1" 429 -
+16:14:22 127.0.0.1 "DELETE /api/v1/vlans/20 HTTP/1.1" 404 -
+16:14:22 127.0.0.1 "DELETE /api/v1/vlans/99 HTTP/1.1" 204 -
+16:14:23 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 503 -
+16:14:25 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 201 -
+16:14:26 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 201 -
+16:14:26 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 503 -
+16:14:27 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 201 -
+16:14:27 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 201 -
+16:14:27 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 201 -
+16:14:27 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 503 -
+16:14:28 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 200 -
+16:14:28 127.0.0.1 "GET /api/v1/acl/entries HTTP/1.1" 200 -
+VALID: intent.yaml; YANG gate passed.
+Retry GET /api/v1/vlans: HTTP 503
+Retry GET /api/v1/vlans: HTTP 503
+PLAN: 14 change(s)
+  PUT /api/v1/vlans/110 {"id": 110, "name": "staff"}
+  PUT /api/v1/vlans/120 {"id": 120, "name": "applications"}
+  PUT /api/v1/vlans/130 {"id": 130, "name": "guests"}
+  PUT /api/v1/vlans/140 {"id": 140, "name": "management"}
+  PUT /api/v1/vlans/150 {"id": 150, "name": "iot_sensors"}
+  PUT /api/v1/vlans/160 {"id": 160, "name": "shared-services"}
+  DELETE /api/v1/vlans/10
+  DELETE /api/v1/vlans/20
+  DELETE /api/v1/vlans/99
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-admin-ssh", "dst": "10.3.40.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "staff-allow-app-https", "dst": "10.3.20.10/32", "port": 443, "protocol": "tcp", "src": "10.3.10.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "sensors-allow-internal-dns", "dst": "10.3.60.53/32", "port": 53, "protocol": "udp", "src": "10.3.50.0/24"}
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-campus", "dst": "10.3.0.0/16", "port": null, "protocol": "any", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "management-allow-app-ping", "dst": "10.3.20.10/32", "port": null, "protocol": "icmp", "src": "10.3.40.0/24"}
+Retry PUT /api/v1/vlans/110: response lost or connection unavailable
+Retry PUT /api/v1/vlans/110: HTTP 503
+Retry PUT /api/v1/vlans/120: HTTP 503
+Retry PUT /api/v1/vlans/120: HTTP 503
+Retry PUT /api/v1/vlans/130: HTTP 503
+Retry DELETE /api/v1/vlans/20: HTTP 429
+Retry DELETE /api/v1/vlans/20: response lost or connection unavailable
+Retry POST /api/v1/acl/entries: response lost or connection unavailable
+Retry POST /api/v1/acl/entries: HTTP 503
+Retry POST /api/v1/acl/entries: response lost or connection unavailable
+Retry POST /api/v1/acl/entries: HTTP 503
+Retry GET /api/v1/vlans: HTTP 503
+MATCH: VLANs and ordered ACL match intent; VLAN 1 preserved.
+[apply exit 0]
+16:14:28 127.0.0.1 "POST /api/v1/auth/token HTTP/1.1" 200 -
+16:14:28 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 200 -
+16:14:28 127.0.0.1 "GET /api/v1/acl/entries HTTP/1.1" 200 -
+16:14:28 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 200 -
+16:14:28 127.0.0.1 "GET /api/v1/acl/entries HTTP/1.1" 200 -
+VALID: intent.yaml; YANG gate passed.
+PLAN: 0 change(s)
+MATCH: VLANs and ordered ACL match intent; VLAN 1 preserved.
+[second-run exit 0]
+chaos: exact convergence, 14 applied writes, no duplicates, zero second-run writes.
+== expiry ==
+Real course API: expiry; ttl=3, rate=2, chaos={}
+16:14:29 127.0.0.1 "POST /api/v1/auth/token HTTP/1.1" 200 -
+16:14:29 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 200 -
+16:14:29 127.0.0.1 "GET /api/v1/acl/entries HTTP/1.1" 200 -
+VALID: intent.yaml; YANG gate passed.
+PLAN: 14 change(s)
+  PUT /api/v1/vlans/110 {"id": 110, "name": "staff"}
+  PUT /api/v1/vlans/120 {"id": 120, "name": "applications"}
+  PUT /api/v1/vlans/130 {"id": 130, "name": "guests"}
+  PUT /api/v1/vlans/140 {"id": 140, "name": "management"}
+  PUT /api/v1/vlans/150 {"id": 150, "name": "iot_sensors"}
+  PUT /api/v1/vlans/160 {"id": 160, "name": "shared-services"}
+  DELETE /api/v1/vlans/10
+  DELETE /api/v1/vlans/20
+  DELETE /api/v1/vlans/99
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-admin-ssh", "dst": "10.3.40.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "staff-allow-app-https", "dst": "10.3.20.10/32", "port": 443, "protocol": "tcp", "src": "10.3.10.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "sensors-allow-internal-dns", "dst": "10.3.60.53/32", "port": 53, "protocol": "udp", "src": "10.3.50.0/24"}
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-campus", "dst": "10.3.0.0/16", "port": null, "protocol": "any", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "management-allow-app-ping", "dst": "10.3.20.10/32", "port": null, "protocol": "icmp", "src": "10.3.40.0/24"}
+DRY RUN: no configuration writes sent.
+[dry-run exit 0]
+16:14:29 127.0.0.1 "POST /api/v1/auth/token HTTP/1.1" 200 -
+16:14:29 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 200 -
+16:14:29 127.0.0.1 "GET /api/v1/acl/entries HTTP/1.1" 200 -
+16:14:29 127.0.0.1 "PUT /api/v1/vlans/110 HTTP/1.1" 429 -
+16:14:30 127.0.0.1 "PUT /api/v1/vlans/110 HTTP/1.1" 201 -
+16:14:30 127.0.0.1 "PUT /api/v1/vlans/120 HTTP/1.1" 201 -
+16:14:30 127.0.0.1 "PUT /api/v1/vlans/130 HTTP/1.1" 429 -
+16:14:31 127.0.0.1 "PUT /api/v1/vlans/130 HTTP/1.1" 201 -
+16:14:31 127.0.0.1 "PUT /api/v1/vlans/140 HTTP/1.1" 201 -
+16:14:31 127.0.0.1 "PUT /api/v1/vlans/150 HTTP/1.1" 429 -
+16:14:33 127.0.0.1 "PUT /api/v1/vlans/150 HTTP/1.1" 401 -
+16:14:33 127.0.0.1 "POST /api/v1/auth/token HTTP/1.1" 200 -
+16:14:33 127.0.0.1 "PUT /api/v1/vlans/150 HTTP/1.1" 201 -
+16:14:33 127.0.0.1 "PUT /api/v1/vlans/160 HTTP/1.1" 201 -
+16:14:33 127.0.0.1 "DELETE /api/v1/vlans/10 HTTP/1.1" 429 -
+16:14:34 127.0.0.1 "DELETE /api/v1/vlans/10 HTTP/1.1" 204 -
+16:14:34 127.0.0.1 "DELETE /api/v1/vlans/20 HTTP/1.1" 204 -
+16:14:34 127.0.0.1 "DELETE /api/v1/vlans/99 HTTP/1.1" 429 -
+16:14:35 127.0.0.1 "DELETE /api/v1/vlans/99 HTTP/1.1" 204 -
+16:14:35 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 201 -
+16:14:35 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 429 -
+16:14:36 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 401 -
+16:14:36 127.0.0.1 "POST /api/v1/auth/token HTTP/1.1" 200 -
+16:14:36 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 201 -
+16:14:36 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 201 -
+16:14:36 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 429 -
+16:14:37 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 201 -
+16:14:37 127.0.0.1 "POST /api/v1/acl/entries HTTP/1.1" 201 -
+16:14:37 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 429 -
+16:14:38 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 200 -
+16:14:38 127.0.0.1 "GET /api/v1/acl/entries HTTP/1.1" 200 -
+VALID: intent.yaml; YANG gate passed.
+PLAN: 14 change(s)
+  PUT /api/v1/vlans/110 {"id": 110, "name": "staff"}
+  PUT /api/v1/vlans/120 {"id": 120, "name": "applications"}
+  PUT /api/v1/vlans/130 {"id": 130, "name": "guests"}
+  PUT /api/v1/vlans/140 {"id": 140, "name": "management"}
+  PUT /api/v1/vlans/150 {"id": 150, "name": "iot_sensors"}
+  PUT /api/v1/vlans/160 {"id": 160, "name": "shared-services"}
+  DELETE /api/v1/vlans/10
+  DELETE /api/v1/vlans/20
+  DELETE /api/v1/vlans/99
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-admin-ssh", "dst": "10.3.40.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "staff-allow-app-https", "dst": "10.3.20.10/32", "port": 443, "protocol": "tcp", "src": "10.3.10.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "sensors-allow-internal-dns", "dst": "10.3.60.53/32", "port": 53, "protocol": "udp", "src": "10.3.50.0/24"}
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-deny-campus", "dst": "10.3.0.0/16", "port": null, "protocol": "any", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "management-allow-app-ping", "dst": "10.3.20.10/32", "port": null, "protocol": "icmp", "src": "10.3.40.0/24"}
+Retry PUT /api/v1/vlans/110: HTTP 429
+Retry PUT /api/v1/vlans/130: HTTP 429
+Retry PUT /api/v1/vlans/150: HTTP 429
+Token expired or invalid; logging in again.
+Retry DELETE /api/v1/vlans/10: HTTP 429
+Retry DELETE /api/v1/vlans/99: HTTP 429
+Retry POST /api/v1/acl/entries: HTTP 429
+Token expired or invalid; logging in again.
+Retry POST /api/v1/acl/entries: HTTP 429
+Retry GET /api/v1/vlans: HTTP 429
+MATCH: VLANs and ordered ACL match intent; VLAN 1 preserved.
+[apply exit 0]
+16:14:39 127.0.0.1 "POST /api/v1/auth/token HTTP/1.1" 200 -
+16:14:39 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 200 -
+16:14:39 127.0.0.1 "GET /api/v1/acl/entries HTTP/1.1" 200 -
+16:14:39 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 429 -
+16:14:40 127.0.0.1 "GET /api/v1/vlans HTTP/1.1" 200 -
+16:14:40 127.0.0.1 "GET /api/v1/acl/entries HTTP/1.1" 200 -
+VALID: intent.yaml; YANG gate passed.
+PLAN: 0 change(s)
+Retry GET /api/v1/vlans: HTTP 429
+MATCH: VLANs and ordered ACL match intent; VLAN 1 preserved.
+[second-run exit 0]
+expiry: exact convergence, 14 applied writes, no duplicates, zero second-run writes.
+Summary: 3/3 cases passed.

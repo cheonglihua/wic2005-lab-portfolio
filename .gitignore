@@ -1,2 +1,26 @@
 __pycache__/
 *.py[cod]
+
+# Local credentials and private keys; keep only safe example files.
+.env
+.env.*
+!.env.example
+!.env.sample
+credentials.json
+credentials.local.*
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+
+# Recreated local environments and disposable output.
+.venv/
+venv/
+.pytest_cache/
+*.tmp
+*.temp
+*.log
+Thumbs.db
+.DS_Store

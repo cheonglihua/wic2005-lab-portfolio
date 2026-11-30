@@ -1,0 +1,6 @@
+== repeated-token-refresh ==
+Token expired or invalid; logging in again.
+Retry GET /api/v1/vlans: HTTP 503
+Retry GET /api/v1/vlans: HTTP 503
+FAIL: ApiError: GET /api/v1/vlans: HTTP 401: Controlled regression response
+Summary: 0/1 cases passed.

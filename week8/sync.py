@@ -53,7 +53,6 @@ class Api:
             self.login()
         encoded = json.dumps(body, sort_keys=True) if body is not None else None
         retry_safe = method in ("GET", "PUT", "DELETE") or key is not None or login
-        refreshed = False
         for attempt in range(8):
             # The teaching server can reject a write (429/503) before reading its
             # body. A fresh connection prevents an unread body from being parsed
@@ -75,8 +74,9 @@ class Api:
                 print(f"Retry {method} {path}: response lost or connection unavailable")
                 time.sleep(min(2 ** attempt, 8) + random.uniform(0, 0.25))
                 continue
-            if response.status_code == 401 and not login and not refreshed:
-                refreshed = True
+            # Backoff can outlast a short-lived refreshed token too. Permit
+            # another refresh within the same bounded request-attempt budget.
+            if response.status_code == 401 and not login and attempt < 7:
                 print("Token expired or invalid; logging in again.")
                 self.login()
                 continue

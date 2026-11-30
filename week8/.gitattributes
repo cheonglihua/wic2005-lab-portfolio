@@ -2,3 +2,4 @@
 upstream/** -text
 # The course runner pads verdicts; keep real tool transcripts verbatim.
 evidence/*.txt whitespace=-blank-at-eol,-blank-at-eof
+audit/*.txt whitespace=-blank-at-eol,-blank-at-eof

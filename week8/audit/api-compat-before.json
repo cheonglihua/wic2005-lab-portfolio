@@ -1,0 +1,7 @@
+[
+  {
+    "case": "repeated-token-refresh",
+    "passed": false,
+    "error": "GET /api/v1/vlans: HTTP 401: Controlled regression response"
+  }
+]
