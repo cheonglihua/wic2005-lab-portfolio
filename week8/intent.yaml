@@ -1,0 +1,24 @@
+# Intended configuration for the campus study hub; owner suffix only: 4903.
+# The schema, rather than sync.py, enforces every requirement below:
+# - at least six unique VLAN ids in 2..4094; names: 1..32 letters/digits/-/_;
+# - at least four ACL entries with required, unique descriptions;
+# - source/destination prefixes inside 10.3.0.0/16;
+# - at least one permit, one deny, and one port;
+# - protocol tcp/udp/icmp/any (default any); ports 1..65535 on tcp/udp only.
+# ACL order is intentional: specific rules precede broader rules.
+student_id_last4: "4903"
+
+vlans:
+  - {id: 110, name: staff}
+  - {id: 120, name: applications}
+  - {id: 130, name: guests}
+  - {id: 140, name: management}
+  - {id: 150, name: iot_sensors}
+  - {id: 160, name: shared-services}
+
+acl:
+  - {description: guests-deny-admin-ssh, action: deny, src: 10.3.30.0/24, dst: 10.3.40.0/24, protocol: tcp, port: 22}
+  - {description: staff-allow-app-https, action: permit, src: 10.3.10.0/24, dst: 10.3.20.10/32, protocol: tcp, port: 443}
+  - {description: sensors-allow-internal-dns, action: permit, src: 10.3.50.0/24, dst: 10.3.60.53/32, protocol: udp, port: 53}
+  - {description: guests-deny-campus, action: deny, src: 10.3.30.0/24, dst: 10.3.0.0/16}
+  - {description: management-allow-app-ping, action: permit, src: 10.3.40.0/24, dst: 10.3.20.10/32, protocol: icmp}
