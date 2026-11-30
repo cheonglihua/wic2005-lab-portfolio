@@ -1040,16 +1040,16 @@
       "id": "GIT-02",
       "section": "GitSecurity(5)",
       "official_requirement": "All required files tracked and pushed; no caches or credentials accidentally included.",
-      "actual_implementation": "Original required files were tracked and pushed at f7199cd. Fresh corrections and audit artifacts await final commit, push and public remote-tree verification.",
+      "actual_implementation": "At published commit d2269b1, the working tree was clean and origin/main matched HEAD. Public GitHub API verification compared all 114 Week8 file paths and Git blob hashes; all matched, and the folder returned HTTP 200.",
       "supporting_files": [
         ".gitignore",
         "git status --short",
         "git ls-files week8",
         "git ls-remote origin refs/heads/main"
       ],
-      "status": "UNVERIFIED",
-      "potential_mark_deduction": "None identified once the complete reviewed file set is synchronized; final verification is pending.",
-      "required_corrective_action": "Commit and push the reviewed changes; verify clean status, matching remote SHA and the public folder tree before marking this row PASS.",
+      "status": "PASS",
+      "potential_mark_deduction": "None identified for the verified tracked and published file set.",
+      "required_corrective_action": "None. Student still submits the folder URL on Spectrum.",
       "fresh_execution_required": false
     },
     {
@@ -1122,5 +1122,13 @@
     "new_direct_schema_cases": 96,
     "api_compatibility_scenarios_passed": 3,
     "api_compatibility_scenarios_total": 3
+  },
+  "publication_verification": {
+    "verified_commit": "d2269b1cd956a0f2ac0362d4ca6e02cd87b3fca9",
+    "week8_files": 114,
+    "all_remote_blob_hashes_match": true,
+    "folder_http_status": 200,
+    "working_tree_clean": true,
+    "remote_sha_matches": true
   }
 }

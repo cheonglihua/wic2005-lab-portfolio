@@ -1,6 +1,6 @@
 {
-  "audited_head": "d8544bbe849943b6fd220be4d4b8189a430943d2",
-  "scope": "All local Git objects, including refs, reflog-only and dangling history; plus current tracked and nonignored untracked worktree files. No Git mutation.",
+  "audited_head": "d2269b1cd956a0f2ac0362d4ca6e02cd87b3fca9",
+  "scope": "All local file blobs and raw commit headers/messages, including refs, reflog-only and dangling history; plus current tracked and nonignored untracked worktree files. No Git mutation.",
   "commands": [
     "git for-each-ref --format=%(refname) %(objectname)",
     "git rev-list --all --count",
@@ -19,22 +19,24 @@
     "git rev-list --left-right --count HEAD...origin/main"
   ],
   "counts": {
-    "all_ref_commits": 87,
-    "branch_and_tag_history_commits": 69,
-    "ref_and_reflog_commits": 124,
+    "all_ref_commits": 88,
+    "branch_and_tag_history_commits": 70,
+    "ref_and_reflog_commits": 125,
     "all_object_types": {
-      "commit": 128,
-      "blob": 379,
-      "tree": 352
+      "commit": 129,
+      "blob": 381,
+      "tree": 356
     },
-    "historical_paths": 193,
-    "unique_blobs_scanned": 379,
-    "blob_bytes_scanned": 2745694,
+    "historical_paths": 202,
+    "unique_blobs_scanned": 381,
+    "commit_metadata_objects_scanned": 129,
+    "commit_metadata_bytes_scanned": 39055,
+    "blob_bytes_scanned": 2778548,
     "binary_blobs_also_scanned": 5,
     "tracked_current_files": 188,
     "tracked_week8_files": 114,
     "worktree_files_scanned": 186,
-    "worktree_bytes_scanned": 817040
+    "worktree_bytes_scanned": 820533
   },
   "refs": [
     "refs/agents/02449279-9d74-4e57-aed3-80446d818901/checkpoints/turn/0 4610f4b3a6d353cad0fc78e2a3402777c5b67388",
@@ -49,17 +51,17 @@
     "refs/agents/faf92a6b-153f-4def-b339-28660a8829df/checkpoints/turn/2 1f28d04629d75af3988dc629b65064d5b1d2b0db",
     "refs/codex/turn-diffs/captures/1796054980770/550c6b27-df37-4ff2-9f2e-3387e5ae03c0/base e3bfd4285ea9f800006a2cdecbb12e5a8a8c77e2",
     "refs/codex/turn-diffs/checkpoints/50a5e42f03e6ea665c9d9c04cf6211fa/2503e8ddaf7a8e4400bc7d7ddb05dcb7/1796054637679/cceef74f-58d6-46b2-9025-74faba8aef08 e3bfd4285ea9f800006a2cdecbb12e5a8a8c77e2",
-    "refs/heads/main d8544bbe849943b6fd220be4d4b8189a430943d2",
+    "refs/heads/main d2269b1cd956a0f2ac0362d4ca6e02cd87b3fca9",
     "refs/heads/week-02-ai-declaration 915430355c783d308061d56abf5a908343d6bfb3",
-    "refs/remotes/origin/HEAD f7199cd6baa7926d009341abb25282df905b2a6f",
-    "refs/remotes/origin/main f7199cd6baa7926d009341abb25282df905b2a6f",
+    "refs/remotes/origin/HEAD d2269b1cd956a0f2ac0362d4ca6e02cd87b3fca9",
+    "refs/remotes/origin/main d2269b1cd956a0f2ac0362d4ca6e02cd87b3fca9",
     "refs/remotes/origin/week-02-ai-declaration 915430355c783d308061d56abf5a908343d6bfb3"
   ],
   "branch_and_tag_refs": [
-    "refs/heads/main d8544bbe849943b6fd220be4d4b8189a430943d2",
+    "refs/heads/main d2269b1cd956a0f2ac0362d4ca6e02cd87b3fca9",
     "refs/heads/week-02-ai-declaration 915430355c783d308061d56abf5a908343d6bfb3",
-    "refs/remotes/origin/HEAD f7199cd6baa7926d009341abb25282df905b2a6f",
-    "refs/remotes/origin/main f7199cd6baa7926d009341abb25282df905b2a6f",
+    "refs/remotes/origin/HEAD d2269b1cd956a0f2ac0362d4ca6e02cd87b3fca9",
+    "refs/remotes/origin/main d2269b1cd956a0f2ac0362d4ca6e02cd87b3fca9",
     "refs/remotes/origin/week-02-ai-declaration 915430355c783d308061d56abf5a908343d6bfb3"
   ],
   "private_checkpoint_refs": [
@@ -96,10 +98,22 @@
     "78870e3 2026-11-30T11:21:57+08:00 Week 8: record passing evidence, rubric audit and Level 3 AI disclosure",
     "2c33ce7 2026-11-30T23:48:05+08:00 Week 8: make the Level 3 AI declaration concise and clarify student responsibility",
     "f7199cd 2026-11-30T23:50:35+08:00 Week 8: streamline the AI use section",
-    "d8544bb 2026-12-01T00:22:10+08:00 Week 8: handle repeated token expiry and verify chaos recovery"
+    "d8544bb 2026-12-01T00:22:10+08:00 Week 8: handle repeated token expiry and verify chaos recovery",
+    "d2269b1 2026-12-01T00:23:07+08:00 Week 8: add independently executed schema and strict compliance audit"
   ],
   "history_interpretation": "Initial four Week8 topic/publication commits occurred within 66 seconds; they do not independently prove incremental implementation or student authorship. Do not backdate or fabricate history.",
   "recognizable_secret_candidates": [],
+  "commit_metadata_secret_candidates": [],
+  "commit_metadata_public_demo_occurrences": [],
+  "commit_metadata_full_id_occurrences": [],
+  "branch_and_tag_commit_metadata_full_id_occurrences": [],
+  "private_checkpoint_only_commit_metadata_full_id_occurrences": [],
+  "local_only_commit_metadata_full_id_occurrences": [],
+  "commit_metadata_scope_counts": {
+    "branch_and_tag_commits": 70,
+    "private_checkpoint_only_commits": 18,
+    "local_reflog_or_dangling_only_commits": 41
+  },
   "current_secret_candidate_count": 0,
   "worktree_recognizable_secret_candidates": [],
   "worktree_scan_exclusions": [
@@ -209,6 +223,13 @@
       "line": 5
     },
     {
+      "blob": "5d32dd8777ffa279eec95635e97ebc1f3e996806",
+      "paths": [
+        "week8/audit/history-security.json"
+      ],
+      "line": 312
+    },
+    {
       "blob": "96b75cf11e5f6628ebd44168e06e9821c34e6ef5",
       "paths": [
         "week8/README.md"
@@ -225,7 +246,7 @@
     {
       "blob": "baca438eb7e8dbfa7cccb8600cbacb3bb9c76cbe",
       "paths": [
-        "week8/audit/history-security.json"
+        "<unreferenced-blob>"
       ],
       "line": 252
     },
@@ -257,21 +278,21 @@
       "paths": [
         "week8/audit/history_security.py"
       ],
-      "line": 88
+      "line": 89
     },
     {
       "source": "worktree",
       "paths": [
         "week8/audit/history_security.py"
       ],
-      "line": 101
+      "line": 102
     },
     {
       "source": "worktree",
       "paths": [
         "week8/audit/history_security.py"
       ],
-      "line": 200
+      "line": 232
     },
     {
       "source": "worktree",
@@ -1106,7 +1127,7 @@
     "week8/evidence/update.txt": true
   },
   "negative_fixture_count": 29,
-  "tracking_relation": "1\t0",
+  "tracking_relation": "0\t0",
   "limitations": [
     "Pattern scanning cannot prove absence of arbitrary unknown credentials.",
     "Local origin/main is a cached tracking ref; root verifies the live remote separately.",

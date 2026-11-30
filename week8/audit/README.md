@@ -23,6 +23,8 @@ Week 8 downloads and four Week 7 dependencies were downloaded again temporarily;
 their SHA-256 hashes match the preserved originals. The original history scan
 covered every local Git commit/blob, including branches, tags, reflogs and
 dangling history. The scripts and redacted results are included below.
+Raw headers and messages from all 129 local commit objects at `d2269b1` were
+also scanned: no recognizable secret candidates or full-ID matches were found.
 
 The supplied request's prior 93–100 estimate was not used as evidence.
 No original Week 7 submission was found, and the student confirmed that no other
@@ -53,6 +55,7 @@ were not accepted as proof without rerunning their producers.
 | Real course API with expiry | Token TTL 3 seconds, rate 2/second; refresh and convergence; second-run writes 0 | [api-compat.txt](api-compat.txt) |
 | API compatibility suite | 3/3 scenarios passed | [api-compat.json](api-compat.json) |
 | Host-bit prefix experiment | Model accepts `10.3.40.5/24`; unchanged API returns HTTP 422 | [host-bits.txt](../evidence/host-bits.txt) |
+| Git/security snapshot at `d2269b1` | 129 raw commit objects, 381 file blobs and 186 current worktree files checked; no recognizable personal secrets or published-history full IDs | [history-security.json](history-security.json), [history-security.txt](history-security.txt) |
 
 The controlled-response regression is a labelled simulation of response order,
 not an invented real API transcript. The chaos and expiry cases use the actual,
@@ -168,7 +171,9 @@ scope. `FAIL` records a found mismatch. `UNVERIFIED` means evidence or personal
 action is unavailable; it is not silently treated as a pass. Potential deductions
 are risks inferred from the published rubric, not an official penalty schedule.
 
-At this report snapshot: **60 requirements**, **54 PASS**, **0 FAIL**, **6 UNVERIFIED**.
+At this report snapshot: **60 requirements**, **55 PASS**, **0 FAIL**, **5 UNVERIFIED**.
+
+Publication was verified at commit `d2269b1`: clean working tree, matching local/remote HEAD, all **114** Week 8 blob hashes matching the public GitHub tree, and folder HTTP **200**. This report finalization changes documentation only.
 
 ### General
 
@@ -315,7 +320,7 @@ At this report snapshot: **60 requirements**, **54 PASS**, **0 FAIL**, **6 UNVER
 | ID | Official requirement summarized | Actual implementation | Evidence | Status | Potential deduction | Corrective action |
 | --- | --- | --- | --- | --- | --- | --- |
 | GIT-01 | Git history should show the work progressing. | The first four Week 8 topic/publication commits are genuine but occurred within 66 seconds and do not independently prove incremental implementation or student authorship. No fabricated or backdated history was introduced. The new audit and correction commits can record only real current work. | [`week8/README.md`](../README.md); [`week8/audit/history-security.json`](history-security.json); [`week8/audit/history-security.txt`](history-security.txt) | UNVERIFIED | Up to the relevant part of 5 marks is lecturer-dependent; cannot fabricate missing development evidence. | Preserve honest current history; add only genuine audit/fix commits without backdating; examine history/security audit. |
-| GIT-02 | All required files tracked and pushed; no caches or credentials accidentally included. | Original required files were tracked and pushed at f7199cd. Fresh corrections and audit artifacts await final commit, push and public remote-tree verification. | [`.gitignore`](../../.gitignore); `git status --short`; `git ls-files week8`; `git ls-remote origin refs/heads/main` | UNVERIFIED | None identified once the complete reviewed file set is synchronized; final verification is pending. | Commit and push the reviewed changes; verify clean status, matching remote SHA and the public folder tree before marking this row PASS. |
+| GIT-02 | All required files tracked and pushed; no caches or credentials accidentally included. | At published commit d2269b1, the working tree was clean and origin/main matched HEAD. Public GitHub API verification compared all 114 Week8 file paths and Git blob hashes; all matched, and the folder returned HTTP 200. | [`.gitignore`](../../.gitignore); `git status --short`; `git ls-files week8`; `git ls-remote origin refs/heads/main` | PASS | None identified for the verified tracked and published file set. | None. Student still submits the folder URL on Spectrum. |
 
 ### Git security (5)
 

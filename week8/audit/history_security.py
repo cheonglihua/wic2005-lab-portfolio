@@ -2,8 +2,8 @@
 """Read-only Git/history and recognizable-secret audit; never prints secret values.
 
 Uses only Python's standard library and Git. It scans unique blobs from the
-entire local object database, including reflog-only and dangling history, and
-the current tracked and nonignored untracked working files.
+entire local object database, including reflog-only and dangling history,
+raw commit headers/messages, and current tracked/nonignored working files.
 Pattern scanning cannot establish the absence of arbitrary unknown credentials.
 """
 from collections import Counter, defaultdict
@@ -37,6 +37,7 @@ def main():
     objects = [line.split() for line in git("cat-file", "--batch-all-objects",
                "--batch-check=%(objectname) %(objecttype) %(objectsize)").splitlines()]
     commits = [oid for oid, kind, _ in objects if kind == "commit"]
+    commit_rows = [(oid, int(size)) for oid, kind, size in objects if kind == "commit"]
     blob_rows = [(oid, int(size)) for oid, kind, size in objects if kind == "blob"]
     blob_paths = defaultdict(set)
     historical_paths = set()
@@ -129,6 +130,24 @@ def main():
         for destination, rows in zip((findings, demo, privacy, synthetic), groups):
             destination.extend(rows)
 
+    # Commit headers/messages are separate Git objects, not file blobs. Scan
+    # every local commit, including private checkpoints and dangling history.
+    commit_batch = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT,
+                                  input=("\n".join(commits) + "\n").encode(),
+                                  stdout=subprocess.PIPE, check=True).stdout
+    commit_findings, commit_demo, commit_privacy, commit_synthetic = [], [], [], []
+    position = 0
+    for oid, size in commit_rows:
+        newline = commit_batch.index(b"\n", position)
+        header = commit_batch[position:newline].decode().split()
+        assert header[0] == oid and header[1] == "commit" and int(header[2]) == size
+        content = commit_batch[newline + 1:newline + 1 + size]
+        position = newline + size + 2
+        groups = scan_text(content.decode("utf-8", errors="replace"), ["<commit-metadata>"],
+                           {"commit": oid, "source": "commit-metadata"})
+        for destination, rows in zip((commit_findings, commit_demo, commit_privacy, commit_synthetic), groups):
+            destination.extend(rows)
+
     current = set(git("ls-files", "-z").split("\0")) - {""}
     untracked = set(git("ls-files", "--others", "--exclude-standard", "-z").split("\0")) - {""}
     worktree_findings, worktree_demo, worktree_privacy, worktree_synthetic = [], [], [], []
@@ -159,7 +178,7 @@ def main():
     clients = sorted(path for path in historical_paths if Path(path).name in ("sync.py", "intent.yaml"))
     result = {
         "audited_head": head,
-        "scope": "All local Git objects, including refs, reflog-only and dangling history; plus current tracked and nonignored untracked worktree files. No Git mutation.",
+        "scope": "All local file blobs and raw commit headers/messages, including refs, reflog-only and dangling history; plus current tracked and nonignored untracked worktree files. No Git mutation.",
         "commands": ["git for-each-ref --format=%(refname) %(objectname)",
                      "git rev-list --all --count", "git rev-list --all --reflog --count",
                      "git rev-list --objects <branch/tag SHAs>", "git rev-list --count <branch/tag SHAs>",
@@ -175,6 +194,8 @@ def main():
                    "ref_and_reflog_commits": int(git("rev-list", "--all", "--reflog", "--count")),
                    "all_object_types": dict(Counter(kind for _, kind, _ in objects)),
                    "historical_paths": len(historical_paths), "unique_blobs_scanned": len(blob_rows),
+                   "commit_metadata_objects_scanned": len(commit_rows),
+                   "commit_metadata_bytes_scanned": sum(size for _, size in commit_rows),
                    "blob_bytes_scanned": sum(size for _, size in blob_rows), "binary_blobs_also_scanned": binary_blobs,
                    "tracked_current_files": len(current), "tracked_week8_files": sum(p.startswith("week8/") for p in current),
                    "worktree_files_scanned": worktree_files, "worktree_bytes_scanned": worktree_bytes},
@@ -188,6 +209,17 @@ def main():
         "week8_commits": git("log", "--reverse", "--format=%h %aI %s", *branch_tag_oids, "--", "week8").splitlines(),
         "history_interpretation": "Initial four Week8 topic/publication commits occurred within 66 seconds; they do not independently prove incremental implementation or student authorship. Do not backdate or fabricate history.",
         "recognizable_secret_candidates": findings,
+        "commit_metadata_secret_candidates": commit_findings,
+        "commit_metadata_public_demo_occurrences": commit_demo,
+        "commit_metadata_full_id_occurrences": commit_privacy,
+        "branch_and_tag_commit_metadata_full_id_occurrences": [row for row in commit_privacy if row["commit"] in branch_tag_objects],
+        "private_checkpoint_only_commit_metadata_full_id_occurrences": [row for row in commit_privacy if row["commit"] in ref_reachable_objects and row["commit"] not in branch_tag_objects],
+        "local_only_commit_metadata_full_id_occurrences": [row for row in commit_privacy if row["commit"] not in ref_reachable_objects],
+        "commit_metadata_scope_counts": {
+            "branch_and_tag_commits": sum(oid in branch_tag_objects for oid in commits),
+            "private_checkpoint_only_commits": sum(oid in ref_reachable_objects and oid not in branch_tag_objects for oid in commits),
+            "local_reflog_or_dangling_only_commits": sum(oid not in ref_reachable_objects for oid in commits),
+        },
         "current_secret_candidate_count": sum(row["blob"] in current_blobs for row in findings),
         "worktree_recognizable_secret_candidates": worktree_findings,
         "worktree_scan_exclusions": sorted(own_reports),
@@ -221,6 +253,11 @@ def main():
              json.dumps(result["counts"], sort_keys=True),
              "Original Week7 submission found: " + str(result["original_week7_submission_found"]),
              "Recognizable secret candidates (values redacted): " + str(len(findings)),
+             "Raw commit headers/messages secret candidates: " + str(len(commit_findings)),
+             "Raw commit headers/messages full-ID occurrences: " + str(len(commit_privacy)),
+             "Of those, branch/tag commit metadata occurrences: " + str(len(result["branch_and_tag_commit_metadata_full_id_occurrences"])),
+             "Of those, private checkpoint-only commit metadata occurrences: " + str(len(result["private_checkpoint_only_commit_metadata_full_id_occurrences"])),
+             "Of those, local reflog/dangling commit metadata occurrences: " + str(len(result["local_only_commit_metadata_full_id_occurrences"])),
              "Current candidate count: " + str(result["current_secret_candidate_count"]),
              "Current tracked/nonignored-untracked worktree candidates: " + str(len(worktree_findings)),
              "Synthetic controlled-test fixture occurrences in worktree: " + str(len(worktree_synthetic)),
