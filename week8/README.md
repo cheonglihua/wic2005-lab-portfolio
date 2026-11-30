@@ -10,6 +10,12 @@ specify **AI Level 3 (Open)** for the assignment and a deadline of **Friday,
 [`week8/` GitHub folder](https://github.com/cheonglihua/wic2005-lab-portfolio/tree/main/week8),
 submitted through Spectrum.
 
+The [strict review dated 1 December 2026](audit/README.md) records fresh
+execution results and a 60-item compliance table. The technical checks pass;
+personal completion and explanation, original Week 7 continuity, earlier
+development history and Spectrum submission are not all verified. This is not an
+unconditional claim of submission readiness or a guaranteed grade.
+
 ## Final rubric check
 
 | Marking criterion | Weight | Verification |
@@ -19,7 +25,7 @@ submitted through Spectrum.
 | Tests | 20% | 29 single-rule negative files and two positive files have the expected outcomes |
 | Model evolution | 10% | Optional revision 2 is compatible; removed VLAN name is flagged |
 | Explanations | 20% | All six G5 questions are answered below, including the measured host-bits result |
-| Git history and no secrets | 5% | Topic commits record this work without backdating; download provenance and secret checks are included |
+| Git history and no secrets | 5% | Published branches contain no detected personal secrets or full IDs; earlier development-history limits are documented in the strict review |
 
 This is a technical verification against the published rubric, not a predicted
 grade. The [Week 8 commit history](https://github.com/cheonglihua/wic2005-lab-portfolio/commits/main/week8)
@@ -47,9 +53,12 @@ records SHA-256 hashes. Only the last four ID digits are used in the new work.
 | [`record_evidence.py`](record_evidence.py) | Reproduces the assignment evidence with assertions |
 | [`lab-notes.md`](lab-notes.md) | Worked practice-lab notes and Steps 1–7 results |
 | [`record_practice.py`](record_practice.py) | Reproduces the practice-lab experiments |
+| [`audit/`](audit/) | Independent mutation tests, API compatibility checks, Git/security review and complete compliance report |
 | [`Dockerfile`](Dockerfile), [`compose.yaml`](compose.yaml) | Course Python image, YANG tools and isolated API dependency |
 
-No Week 7 `sync.py` or completed Week 7 intent existed in this repository.
+No original Week 7 `sync.py` or completed Week 7 intent was found in local
+branches, tags, reflogs or historical commit objects, and no other copy was
+available during the review.
 The new client implements the required Week 7 API behavior, and this Week 8
 intent completes and personalizes the downloaded starter. This does not claim
 that a Week 7 submission already existed.
@@ -159,6 +168,10 @@ plan with **zero additional writes**. System VLAN 1 is preserved. The client
 rebuilds a changed ACL in order because the API has no update/move operation.
 It uses bounded retries, token refresh and stable per-operation idempotency
 keys for ACL creation. The recorded run exercised rate limiting.
+The independent [API compatibility checks](audit/api-compat.txt) also exercise
+lost responses, HTTP 503, and token expiry at a three-second lifetime with a
+two-request-per-second limit. A repeated-expiry regression was reproduced and
+fixed within the existing bounded retry loop.
 This API supplies individual operations, so a multi-operation sync is not an
 atomic transaction.
 

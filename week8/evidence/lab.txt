@@ -11,6 +11,79 @@ $ yanglint --version
 yanglint 3.12.2
 exit=0; expected=accept; PASS
 
+== Step 0: installed IETF modules ==
+$ ls /usr/local/share/yang/modules/ietf
+ietf-access-control-list.yang
+ietf-acldns.yang
+ietf-alarms-x733.yang
+ietf-alarms.yang
+ietf-datastores.yang
+ietf-dslite.yang
+ietf-ethertypes.yang
+ietf-hardware-state.yang
+ietf-hardware.yang
+ietf-i2rs-rib.yang
+ietf-inet-types.yang
+ietf-interfaces.yang
+ietf-ip.yang
+ietf-ipv4-unicast-routing.yang
+ietf-ipv6-router-advertisements.yang
+ietf-ipv6-unicast-routing.yang
+ietf-key-chain.yang
+ietf-l2vpn-svc.yang
+ietf-l3-unicast-topology-state.yang
+ietf-l3-unicast-topology.yang
+ietf-l3vpn-svc.yang
+ietf-lmap-common.yang
+ietf-lmap-control.yang
+ietf-lmap-report.yang
+ietf-logical-network-element.yang
+ietf-mud.yang
+ietf-nat.yang
+ietf-netconf-acm.yang
+ietf-netconf-monitoring.yang
+ietf-netconf-nmda.yang
+ietf-netconf-notifications.yang
+ietf-netconf-with-defaults.yang
+ietf-netconf.yang
+ietf-network-instance.yang
+ietf-network-state.yang
+ietf-network-topology-state.yang
+ietf-network-topology.yang
+ietf-network.yang
+ietf-origin.yang
+ietf-packet-fields.yang
+ietf-restconf-monitoring.yang
+ietf-restconf.yang
+ietf-routing-types.yang
+ietf-routing.yang
+ietf-snmp-common.yang
+ietf-snmp-community.yang
+ietf-snmp-engine.yang
+ietf-snmp-notification.yang
+ietf-snmp-proxy.yang
+ietf-snmp-ssh.yang
+ietf-snmp-target.yang
+ietf-snmp-tls.yang
+ietf-snmp-tsm.yang
+ietf-snmp-usm.yang
+ietf-snmp-vacm.yang
+ietf-snmp.yang
+ietf-subscribed-notifications.yang
+ietf-system.yang
+ietf-voucher.yang
+ietf-vrrp.yang
+ietf-x509-cert-to-name.yang
+ietf-yang-library.yang
+ietf-yang-metadata.yang
+ietf-yang-patch.yang
+ietf-yang-push.yang
+ietf-yang-schema-mount.yang
+ietf-yang-smiv2.yang
+ietf-yang-structure-ext.yang
+ietf-yang-types.yang
+exit=0; expected=accept; PASS
+
 == Step 1: real interface tree ==
 $ pyang -f tree /usr/local/share/yang/modules/ietf/ietf-interfaces.yang
 module: ietf-interfaces
@@ -386,4 +459,4 @@ libyang err : A secured Wi-Fi network needs a passphrase. (/example-wifi:wifi/ne
 YANGLINT[E]: Failed to parse input data file "scratch/wifi-eight.json".
 exit=1; expected=reject; PASS
 
-Summary: 39/39 assertions passed.
+Summary: 40/40 assertions passed.

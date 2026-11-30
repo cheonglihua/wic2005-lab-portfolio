@@ -1,5 +1,5 @@
-$ python3 validate.py /tmp/tmpw9mn0pwx/host-bits.yaml
-VALID: /tmp/tmpw9mn0pwx/host-bits.yaml matches wic2005-intent.yang
+$ python3 validate.py /tmp/tmpepils90v/host-bits.yaml
+VALID: /tmp/tmpepils90v/host-bits.yaml matches wic2005-intent.yang
 [exit 0]
 
 POST /api/v1/acl/entries with src 10.3.40.5/24

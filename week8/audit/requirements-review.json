@@ -1,0 +1,1126 @@
+{
+  "review_date": "2026-12-01",
+  "reviewer": "Codex strict rubric/practice subagent",
+  "scope": "Official Week 8 complete practice, assignment and linked current AIpolicy; source/structure review and fresh download verification. Root and independent-schema agent own fresh runtime verification.",
+  "sources": [
+    "https://firdaussahran.github.io/wic2005/weeks/week-08/",
+    "https://firdaussahran.github.io/wic2005/weeks/week-07/",
+    "https://firdaussahran.github.io/wic2005/#ai-use"
+  ],
+  "source_downloads_verified": {
+    "total": 15,
+    "week8_required": 11,
+    "week7_dependencies": 4,
+    "all_match_fresh_official_sha256": true,
+    "temporary_fresh_sources": "$TEMP/wic2005-strict-audit/source-check/"
+  },
+  "runtime_status_note": "The root auditor confirmed a fresh final run_lab.ps1 exit 0, all 31 submitted tests, all 40 practice assertions, 109/109 independent assertions including 96 newly generated direct-schema cases, and 3/3 API compatibility/regression scenarios. Runtime rows marked PASS refer to those new results, not solely the old evidence.",
+  "requirements": [
+    {
+      "id": "GEN-01",
+      "section": "General",
+      "official_requirement": "Work in the netlab repository in a week8 folder.",
+      "actual_implementation": "The repository contains week8/ with the required module, client, intent, tests and evidence.",
+      "supporting_files": [
+        "week8/README.md",
+        "week8/wic2005-intent.yang",
+        "week8/validate.py",
+        "week8/sync.py"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "GEN-02",
+      "section": "General",
+      "official_requirement": "Download interfaces.json, example-vlans.yang, vlans-good.json, four vlans-bad-*.json, vlans-state.json and wifi-good.json for practice, plus validate.py and run_tests.sh for the assignment.",
+      "actual_implementation": "All 11 required Week 8 downloads are present as working copies and exact preserved originals. All 15 manifest entries including the four Week 7 dependencies were re-downloaded from official URLs on 2026-12-01 and each SHA-256 matched.",
+      "supporting_files": [
+        "week8/DOWNLOADS.md",
+        "week8/downloads.json",
+        "week8/upstream/week-08/",
+        "week8/upstream/week-07/"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "GEN-03",
+      "section": "General",
+      "official_requirement": "Use personal NN and NNNN; never expose the full student ID.",
+      "actual_implementation": "Working intent uses suffix 4903 and 10.3.0.0/16; interfaces.json uses 10.3.*. Current source review found no need for IPv6 instances in this lab.",
+      "supporting_files": [
+        "week8/intent.yaml",
+        "week8/interfaces.json",
+        "week8/wic2005-intent.yang"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "GEN-04",
+      "section": "General",
+      "official_requirement": "Submit the GitHub week8 folder link on Spectrum before the Week9 class, Fri 11 Dec 2026.",
+      "actual_implementation": "README gives https://github.com/cheonglihua/wic2005-lab-portfolio/tree/main/week8 and the correct deadline. Actual Spectrum submission is not observable.",
+      "supporting_files": [
+        "week8/README.md"
+      ],
+      "status": "UNVERIFIED",
+      "potential_mark_deduction": "Administrative submission may be late/missing if the student does not submit; not a code defect.",
+      "required_corrective_action": "Student must submit the folder link on Spectrum before 11December2026.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "CONT-01",
+      "section": "Continuity",
+      "official_requirement": "Copy the original Week 7 intent.yaml and sync.py; extend the client to validate first and remove its Python business-rule checks.",
+      "actual_implementation": "All local Git refs, reflogs and dangling commit/blob objects were searched. No original completed Week 7 sync.py or personalized intent was found; the student confirmed no other copy is available. README accurately explains the reconstructed Week 8 client and official starter provenance. API compatibility was independently tested, but historical extension of an original Week 7 submission cannot be proven.",
+      "supporting_files": [
+        "week8/README.md",
+        "week8/sync.py",
+        "week8/upstream/week-07/intent.yaml",
+        "week8/audit/history-security.json",
+        "week8/audit/api-compat.txt"
+      ],
+      "status": "UNVERIFIED",
+      "potential_mark_deduction": "Lecturer discretion: historical continuity cannot be proven without the original work.",
+      "required_corrective_action": "Retain the accurate explanation and obtain lecturer acceptance of the reconstructed API-compatible client if literal Week 7 continuity is required. Do not invent original coursework.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "P0-01",
+      "section": "PracticeStep 0",
+      "official_requirement": "Run Python 3.12 with pyang, pyyaml and libyang3-tools; show versions and locate bundled IETF modules.",
+      "actual_implementation": "The fresh end-to-end workflow used Python 3.12, pyang 2.7.1 and yanglint 3.12.2; the IETF module-directory listing was added and executed. All 40 final practice assertions passed.",
+      "supporting_files": [
+        "week8/Dockerfile",
+        "week8/compose.yaml",
+        "week8/record_practice.py",
+        "week8/evidence/lab.txt",
+        "week8/evidence/environment.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P1-01",
+      "section": "PracticeStep1",
+      "official_requirement": "Generate and read the complete ietf-interfaces tree.",
+      "actual_implementation": "Practice runner generates the full real-model tree, not just the course excerpt.",
+      "supporting_files": [
+        "week8/record_practice.py",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P1-02",
+      "section": "PracticeStep1",
+      "official_requirement": "Note the list key and a path selecting one interface.",
+      "actual_implementation": "Notes identify key name and /interfaces/interface[name='eth1'].",
+      "supporting_files": [
+        "week8/lab-notes.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "P1-03",
+      "section": "PracticeStep1",
+      "official_requirement": "Find three writable nodes and three read-only nodes.",
+      "actual_implementation": "Notes give description/type/enabled and oper-status/if-index/statistics/in-octets.",
+      "supporting_files": [
+        "week8/lab-notes.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "P1-04",
+      "section": "PracticeStep1",
+      "official_requirement": "Find ethernetCsmacd in iana-if-type and explain deprecated interfaces-state.",
+      "actual_implementation": "Runner reads the actual IANA module; notes explain identityref, extension, and deprecated state subtree retained for old clients.",
+      "supporting_files": [
+        "week8/record_practice.py",
+        "week8/lab-notes.md",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P2-01",
+      "section": "PracticeStep2",
+      "official_requirement": "Generate the ietf-ip augment tree and the combined IPv4 address subtree.",
+      "actual_implementation": "Practice runner executes both pyang tree queries. Notes explain module prefixes, presence container, choice and feature.",
+      "supporting_files": [
+        "week8/record_practice.py",
+        "week8/lab-notes.md",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P2-02",
+      "section": "PracticeStep2",
+      "official_requirement": "Write the prefix-length path and RESTCONF URL for personal 10.NN.1.1/24 on eth1.",
+      "actual_implementation": "Notes use10.3.1.1 and include both list keys, plus ietf-ip qualification at the module boundary.",
+      "supporting_files": [
+        "week8/lab-notes.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "P3-01",
+      "section": "PracticeStep3",
+      "official_requirement": "Replace every10.7. in interfaces.json and validate it as configuration with interfaces, IP and IANA models.",
+      "actual_implementation": "Working interfaces.json is personalized; runner loads all three required modules with -tconfig.",
+      "supporting_files": [
+        "week8/interfaces.json",
+        "week8/record_practice.py",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P3-02",
+      "section": "PracticeStep3",
+      "official_requirement": "Independently try prefix33, invalid interface identity, address octet300, and missing lo0 name; undo between tests and note first error/path.",
+      "actual_implementation": "Four independent scratch copies are generated from valid data. Notes tabulate the first diagnostic and data path.",
+      "supporting_files": [
+        "week8/scratch/interfaces-prefix-33.json",
+        "week8/scratch/interfaces-identity.json",
+        "week8/scratch/interfaces-address.json",
+        "week8/scratch/interfaces-missing-name.json",
+        "week8/lab-notes.md",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P4-01",
+      "section": "PracticeStep4",
+      "official_requirement": "Strict-check/draw example-vlans, validate the good data, reject all four bad files and identify the enforcing statement.",
+      "actual_implementation": "Runner performs all checks. Notes map each bad case to range/pattern/must/leafref and the original model line.",
+      "supporting_files": [
+        "week8/example-vlans.yang",
+        "week8/vlans-good.json",
+        "week8/vlans-bad-*.json",
+        "week8/lab-notes.md",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P5-01",
+      "section": "PracticeStep5",
+      "official_requirement": "Create example-wifi with namespaceurn:example:wifi, prefixwf, dated revision, importexample-vlans prefixvl, wifi/network keyed byssid.",
+      "actual_implementation": "Both old and current WiFi modules implement the exact names and structure. Initial revision matches original creation date; later revision is the course evolution exercise.",
+      "supporting_files": [
+        "week8/example-wifi.yang",
+        "week8/old/example-wifi.yang"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "P5-02",
+      "section": "PracticeStep5",
+      "official_requirement": "Enforce SSID1..32, required existing VLAN, security open/wpa2/wpa3 defaultwpa3, passphrase8..63 required unlessopen, one-or-more bands2.4/5/6, hiddenboolean default false, read-only clientsuint32.",
+      "actual_implementation": "The WiFi model uses the stated length, leafref, enumeration/default, must, min-elements, boolean/default and configfalse statements.",
+      "supporting_files": [
+        "week8/example-wifi.yang",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P5-03",
+      "section": "PracticeStep5",
+      "official_requirement": "Strict-check the module, compare its initial tree, accept wifi-good, reject missing secured passphrase and nonexistent VLAN in wifi-bad-1/2.",
+      "actual_implementation": "The practice runner executes the old and new strict checks/tree, supplied good data and required bad fixtures.",
+      "supporting_files": [
+        "week8/record_practice.py",
+        "week8/wifi-good.json",
+        "week8/wifi-bad-1.json",
+        "week8/wifi-bad-2.json",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P6-01",
+      "section": "PracticeStep6",
+      "official_requirement": "Compare vlans-state with and without -tconfig, and interfaces as complete device data.",
+      "actual_implementation": "Runner has all three commands; notes explain state exclusion and missing mandatory reported leaves.",
+      "supporting_files": [
+        "week8/vlans-state.json",
+        "week8/interfaces.json",
+        "week8/evidence/lab.txt",
+        "week8/lab-notes.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P6-02",
+      "section": "PracticeStep6",
+      "official_requirement": "Copy wifi-good to wifi-clients, addclients12, check as configuration and all-data; explain datastore.",
+      "actual_implementation": "Fixture adds12 to Cafe-Guest. Runner checks both modes; notes place desired config in candidate/running/intended and measured clients in operational.",
+      "supporting_files": [
+        "week8/wifi-clients.json",
+        "week8/record_practice.py",
+        "week8/lab-notes.md",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P7-01",
+      "section": "PracticeStep7",
+      "official_requirement": "Preserve old WiFi model, add later revision and optional max-clientsuint16, show compatibility using -P.",
+      "actual_implementation": "Old version is preserved; current module adds optional max-clients and later revision.",
+      "supporting_files": [
+        "week8/old/example-wifi.yang",
+        "week8/example-wifi.yang",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "P7-02",
+      "section": "PracticeStep7",
+      "official_requirement": "Try mandatory passphrase, removal ofhidden, and narrowed passphrase12..63 independently; report which pyang misses.",
+      "actual_implementation": "Independent scratch modules retain real module compatibility. Runner checks all3 update verdicts and old/new instance regressions; notes explain the length-change blind spot.",
+      "supporting_files": [
+        "week8/scratch/wifi-mandatory/example-wifi.yang",
+        "week8/scratch/wifi-removed/example-wifi.yang",
+        "week8/scratch/wifi-length/example-wifi.yang",
+        "week8/record_practice.py",
+        "week8/lab-notes.md",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/workflow.txt",
+        "week8/evidence/lab.txt",
+        "week8/evidence/lab-results.json"
+      ]
+    },
+    {
+      "id": "PW-01",
+      "section": "PracticeWrapup",
+      "official_requirement": "Explain identityref versus enumeration and IANA extension.",
+      "actual_implementation": "Notes explain derived identities can be added without editing ietf-interfaces.",
+      "supporting_files": [
+        "week8/lab-notes.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "PW-02",
+      "section": "PracticeWrapup",
+      "official_requirement": "Explain why IP is an augment instead of part of generic interface model.",
+      "actual_implementation": "Notes explain protocol modularity and independent evolution.",
+      "supporting_files": [
+        "week8/lab-notes.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "PW-03",
+      "section": "PracticeWrapup",
+      "official_requirement": "Explain missing state in interfaces.json and who supplies it.",
+      "actual_implementation": "Notes identify admin-status, oper-status, if-index, statistics/discontinuity-time and device ownership.",
+      "supporting_files": [
+        "week8/lab-notes.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "PW-04",
+      "section": "PracticeWrapup",
+      "official_requirement": "Distinguish pyang schema checks from yanglint instance checks and explain why pyang cannot find data errors.",
+      "actual_implementation": "Notes distinguish the schema from actual supplied JSON values/references/constraints.",
+      "supporting_files": [
+        "week8/lab-notes.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "PW-05",
+      "section": "PracticeWrapup",
+      "official_requirement": "Explain the breaking change missed by the update checker and a test that catches it.",
+      "actual_implementation": "Notes identify narrowed passphrase length and use old/new eight-character regression checks.",
+      "supporting_files": [
+        "week8/lab-notes.md",
+        "week8/record_practice.py"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "G1-01",
+      "section": "G1(25)",
+      "official_requirement": "Module named wic2005-intent in week8/wic2005-intent.yang; pyang --strict must be clean.",
+      "actual_implementation": "Correct module/file names and strict-check command are present.",
+      "supporting_files": [
+        "week8/wic2005-intent.yang",
+        "week8/evidence/model.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G1-02",
+      "section": "G1(25)",
+      "official_requirement": "At least 6 VLANs; unique IDs 2..4094.",
+      "actual_implementation": "VLAN list has min-elements 6, key id, uint16 range 2..4094; valid intent has 6 VLANs.",
+      "supporting_files": [
+        "week8/wic2005-intent.yang",
+        "week8/intent.yaml",
+        "week8/tests/"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G1-03",
+      "section": "G1(25)",
+      "official_requirement": "Required VLAN names,1..32 letters/digits/-/_.",
+      "actual_implementation": "VLAN name uses mandatory true, length 1..32 and ASCII allowed-character pattern.",
+      "supporting_files": [
+        "week8/wic2005-intent.yang",
+        "week8/tests/"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G1-04",
+      "section": "G1(25)",
+      "official_requirement": "At least 4 ACL entries; every description required and unique.",
+      "actual_implementation": "ACL list min-elements 4 and key description; nonempty string descriptions; valid intent has 5 entries.",
+      "supporting_files": [
+        "week8/wic2005-intent.yang",
+        "week8/intent.yaml",
+        "week8/tests/"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G1-05",
+      "section": "G1(25)",
+      "official_requirement": "Source/destination must be IPv4 prefixes with a prefix length, inside personal 10.NN.0.0/16.",
+      "actual_implementation": "Both leaves are mandatory owner-prefix: inet:ipv4-prefix plus10.3 pattern and lengths 16..32.",
+      "supporting_files": [
+        "week8/wic2005-intent.yang",
+        "week8/intent.yaml",
+        "week8/tests/"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G1-06",
+      "section": "G1(25)",
+      "official_requirement": "At least one permit, one deny and one entry with a port.",
+      "actual_implementation": "Container has three count() must expressions.",
+      "supporting_files": [
+        "week8/wic2005-intent.yang",
+        "week8/tests/bad-no-permit.yaml",
+        "week8/tests/bad-no-deny.yaml",
+        "week8/tests/bad-no-port.yaml"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G1-07",
+      "section": "G1(25)",
+      "official_requirement": "Protocol enum tcp/udp/icmp/any; omitted protocol means any.",
+      "actual_implementation": "Model enumeration and default any are present; one good ACL omitsprotocol.",
+      "supporting_files": [
+        "week8/wic2005-intent.yang",
+        "week8/intent.yaml",
+        "week8/tests/"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G1-08",
+      "section": "G1(25)",
+      "official_requirement": "Port allowed only for TCP/UDP,1..65535.",
+      "actual_implementation": "Port uses when relative protocol tcp/udp and inet:port-number restricted 1..65535.",
+      "supporting_files": [
+        "week8/wic2005-intent.yang",
+        "week8/tests/"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G2-01",
+      "section": "G2(20)",
+      "official_requirement": "Complete the downloaded validate.py to_json(), preserving wrong values; every business rule lives in YANG.",
+      "actual_implementation": "to_json wraps the full original mapping under wic2005-intent:intent without field filtering, type coercion, repaired values or business rules.",
+      "supporting_files": [
+        "week8/validate.py",
+        "week8/upstream/week-08/validate.py",
+        "week8/evidence/independent.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G2-02",
+      "section": "G2(20)",
+      "official_requirement": "Valid input succeeds; invalid input prints why and exits1.",
+      "actual_implementation": "Validator invokes yanglint-tconfig, returns its verdict/diagnostics, and CLI returns0/1.",
+      "supporting_files": [
+        "week8/validate.py",
+        "week8/evidence/model.txt",
+        "week8/evidence/tests.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G2-03",
+      "section": "G2(20)",
+      "official_requirement": "--emit-json must write even invalid intent.",
+      "actual_implementation": "Emit occurs before yanglint; regression retains the illegal VLAN 4095.",
+      "supporting_files": [
+        "week8/validate.py",
+        "week8/evidence/gate.txt",
+        "week8/evidence/bad-vlan-4095.json"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G2-04",
+      "section": "G2(20)",
+      "official_requirement": "sync.py calls validate() first; invalid intent has no plan and no API request, even missing credentials.",
+      "actual_implementation": "Validation occurs before credential lookup/client construction. Counting endpoint checks both credential modes.",
+      "supporting_files": [
+        "week8/sync.py",
+        "week8/record_evidence.py",
+        "week8/evidence/gate.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G2-05",
+      "section": "G2(20)",
+      "official_requirement": "Install requests, supply credentials through environment; API and tools share network; ignore __pycache__.",
+      "actual_implementation": "Dockerfile installs requests; Compose joins the two services; sync reads LAB_API_URL/LAB_USERNAME/LAB_PASSWORD; .gitignore includes caches.",
+      "supporting_files": [
+        "week8/Dockerfile",
+        "week8/compose.yaml",
+        "week8/sync.py",
+        ".gitignore"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "G2-06",
+      "section": "G2(20)",
+      "official_requirement": "Retain prior Week 7 sync behavior while moving input business rules into the model.",
+      "actual_implementation": "Fresh tests verified read/plan/dry-run/apply/readback, exact convergence under the unchanged API chaos, no duplicate ACLs and a zero-write second run; a separate short-token-TTL run succeeded. A repeated-expiry defect was reproduced, fixed by allowing refreshes within the existing eight-attempt bound, and its deterministic regression passed.",
+      "supporting_files": [
+        "week8/sync.py",
+        "week8/evidence/sync.txt",
+        "week8/README.md",
+        "week8/audit/verify_api_compat.py",
+        "week8/audit/api-compat-before.txt",
+        "week8/audit/api-compat.txt",
+        "week8/audit/api-compat.json"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/api-compat-before.json",
+        "week8/audit/api-compat.json",
+        "week8/audit/api-compat.txt"
+      ]
+    },
+    {
+      "id": "G3-01",
+      "section": "G3(20)",
+      "official_requirement": "tests/good.yaml is the intent; at least 8 bad-*.yaml, each a copy breaking exactly one rule and named accordingly.",
+      "actual_implementation": "The submitted suite has 29 negative fixtures plus good.yaml and good-log.yaml. Fresh execution confirmed all 31 expected outcomes; source inspection checked isolated semantic changes. An independent suite also passed 96 newly generated direct-schema cases.",
+      "supporting_files": [
+        "week8/tests/",
+        "week8/intent.yaml"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/evidence/tests.txt",
+        "week8/audit/independent-schema.json"
+      ]
+    },
+    {
+      "id": "G3-02",
+      "section": "G3(20)",
+      "official_requirement": "Download run_tests.sh and save its expected accepted/rejected results as evidence/tests.txt.",
+      "actual_implementation": "Unmodified course runner is preserved and called by the evidence workflow; output is captured with command and exit status.",
+      "supporting_files": [
+        "week8/run_tests.sh",
+        "week8/record_evidence.py",
+        "week8/evidence/tests.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G3-03",
+      "section": "G3(20)",
+      "official_requirement": "Save gate.txt showing a bad dry-run with credentials and without credentials stopping at the model.",
+      "actual_implementation": "Evidence runner executes both modes against a counting HTTP sentinel, checks exit 1/no PLAN/no-login-error and asserts zero requests.",
+      "supporting_files": [
+        "week8/record_evidence.py",
+        "week8/evidence/gate.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G4-01",
+      "section": "G4(10)",
+      "official_requirement": "Preserve old/wic2005-intent.yang next to old/example-wifi.yang; submit revision 2 with a later revision and new optional field.",
+      "actual_implementation": "Both old modules exist; current intent module adds log boolean default false with 2026-12-01 revision over2026-11-30 initial version.",
+      "supporting_files": [
+        "week8/old/wic2005-intent.yang",
+        "week8/old/example-wifi.yang",
+        "week8/wic2005-intent.yang"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G4-02",
+      "section": "G4(10)",
+      "official_requirement": "Show compatible update using -P $M/ietf and a breaking scratch copy flagged; save both runs in evidence/update.txt.",
+      "actual_implementation": "Evidence runner runs the required import-aware check, prints COMPATIBLE, and verifies removal of VLAN name is rejected. Submitted current module remains compatible.",
+      "supporting_files": [
+        "week8/record_evidence.py",
+        "week8/evidence/update.txt",
+        "week8/scratch/wic2005-intent.yang"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified in fresh execution and source review.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": true,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/audit/independent-schema.txt",
+        "week8/audit/independent-schema.json",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G5-01",
+      "section": "G5(20)",
+      "official_requirement": "Explain awkward/unexpressed constraints and their proper location; try host bits 10.NN.40.5/24 in model and API.",
+      "actual_implementation": "Answer explains syntax/ownership versus canonical subnet arithmetic and controller semantic checks; evidence runner tests both model and API.",
+      "supporting_files": [
+        "week8/README.md",
+        "week8/record_evidence.py",
+        "week8/evidence/host-bits.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false,
+      "fresh_execution_verified": true,
+      "fresh_execution_evidence": [
+        "week8/evidence/host-bits.txt",
+        "week8/audit/workflow.txt"
+      ]
+    },
+    {
+      "id": "G5-02",
+      "section": "G5(20)",
+      "official_requirement": "Explain a shared class model expressing addresses from the owner's block.",
+      "actual_implementation": "Answer proposes typed owner context and XPath prefix comparison while server authenticates ownership; preserves prefix-length containment.",
+      "supporting_files": [
+        "week8/README.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "G5-03",
+      "section": "G5(20)",
+      "official_requirement": "Name three Week 7API data items that would be config false.",
+      "actual_implementation": "Answer names reported device model, os_version and audit seq, which are observed/read-only in the provided API. The generated ACL id is an extra observation, not needed for the three.",
+      "supporting_files": [
+        "week8/README.md",
+        "week8/upstream/week-07/labapi.py"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "G5-04",
+      "section": "G5(20)",
+      "official_requirement": "Explain what model validation could add to a bad VLAN 422 response.",
+      "actual_implementation": "Answer identifies exact instance path, constraint/error-message/error-app-tag and client-side prevalidation; correctly notes the API must expose structured diagnostics.",
+      "supporting_files": [
+        "week8/README.md",
+        "week8/upstream/week-07/labapi.py"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "G5-05",
+      "section": "G5(20)",
+      "official_requirement": "Explain which G4 change breaks clients and why your revision does not.",
+      "actual_implementation": "Answer ties removed name to existing JSON/client contract; optional defaulted log remains compatible and unsupported old API projection is explicit.",
+      "supporting_files": [
+        "week8/README.md",
+        "week8/sync.py",
+        "week8/scratch/wic2005-intent.yang"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "G5-06",
+      "section": "G5(20)",
+      "official_requirement": "Classify measured RTT, mark it in YANG, and name the NMDA datastore.",
+      "actual_implementation": "Answer uses config false, rtt-ms and milliseconds and reads from operational; distinguishes configured threshold.",
+      "supporting_files": [
+        "week8/README.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "AI-01",
+      "section": "AcademicPolicy",
+      "official_requirement": "Declare AI tools and their roles under an AI use section in week8/README.md for the Level 3 (Open) assignment.",
+      "actual_implementation": "The README names ChatGPT/Codex and describes concept explanations, discussion of approaches, implementation, debugging, tests, writing assistance and actual Codex Docker execution. This is a concise, accurate declaration; personal review and defense remain separately unverified.",
+      "supporting_files": [
+        "week8/README.md"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None identified from the reviewed implementation.",
+      "required_corrective_action": "None.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "AI-02",
+      "section": "AcademicPolicy",
+      "official_requirement": "Under Level 3, the design, runs and evidence must be the student's own; the student must explain and defend the work.",
+      "actual_implementation": "The actual recorded automated runs are real but do not prove the student performed or independently reviewed them. There is no confirmed student rerun, personal design endorsement or oral defense.",
+      "supporting_files": [
+        "week8/README.md",
+        "week8/evidence/environment.txt"
+      ],
+      "status": "UNVERIFIED",
+      "potential_mark_deduction": "Academic-compliance consequences are lecturer-dependent and cannot be converted honestly to a fixed deduction.",
+      "required_corrective_action": "Student must review/personalize the design and answers, perform actual runs and observations, and be able to explain the code/model/tests. Record only real personal work.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "AI-03",
+      "section": "AcademicPolicy",
+      "official_requirement": "Practice Level 2 Limited: AI can explain concepts/errors/commands, but commands, outputs and write-up must be the student's own.",
+      "actual_implementation": "lab-notes explicitly labels AI-generated study examples and actualCodexexecution. That is honest study support, not evidence of the student completing the practice exercise.",
+      "supporting_files": [
+        "week8/lab-notes.md",
+        "week8/record_practice.py",
+        "week8/evidence/lab.txt"
+      ],
+      "status": "UNVERIFIED",
+      "potential_mark_deduction": "Practice-portfolio academic compliance cannot be marked complete from AI-generated worked examples.",
+      "required_corrective_action": "Student must personally perform Steps 0-7, observe outputs and write their own explanations under Level 2; retain transparent attribution.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "GIT-01",
+      "section": "GitSecurity(5)",
+      "official_requirement": "Git history should show the work progressing.",
+      "actual_implementation": "The first four Week 8 topic/publication commits are genuine but occurred within 66 seconds and do not independently prove incremental implementation or student authorship. No fabricated or backdated history was introduced. The new audit and correction commits can record only real current work.",
+      "supporting_files": [
+        "week8/README.md",
+        "week8/audit/history-security.json",
+        "week8/audit/history-security.txt"
+      ],
+      "status": "UNVERIFIED",
+      "potential_mark_deduction": "Up to the relevant part of 5 marks is lecturer-dependent; cannot fabricate missing development evidence.",
+      "required_corrective_action": "Preserve honest current history; add only genuine audit/fix commits without backdating; examine history/security audit.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "GIT-02",
+      "section": "GitSecurity(5)",
+      "official_requirement": "All required files tracked and pushed; no caches or credentials accidentally included.",
+      "actual_implementation": "Original required files were tracked and pushed at f7199cd. Fresh corrections and audit artifacts await final commit, push and public remote-tree verification.",
+      "supporting_files": [
+        ".gitignore",
+        "git status --short",
+        "git ls-files week8",
+        "git ls-remote origin refs/heads/main"
+      ],
+      "status": "UNVERIFIED",
+      "potential_mark_deduction": "None identified once the complete reviewed file set is synchronized; final verification is pending.",
+      "required_corrective_action": "Commit and push the reviewed changes; verify clean status, matching remote SHA and the public folder tree before marking this row PASS.",
+      "fresh_execution_required": false
+    },
+    {
+      "id": "GIT-03",
+      "section": "Git security (5)",
+      "official_requirement": "Only the last four student-ID digits should appear in public work; historical commits also require privacy review.",
+      "actual_implementation": "The corrected reachability audit found zero full student-ID matches in the published main and week-02-ai-declaration branches and their origin refs, and zero in current HEAD/worktree files. Nine occurrences are confined to private refs/agents checkpoints; another 34 are retained only in reflog/dangling/unreferenced local objects. Reachability from all local refs must not be confused with public branch history.",
+      "supporting_files": [
+        "week8/audit/history-security.json",
+        "week8/audit/history-security.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "No public student-ID exposure or associated deduction was identified in the verified submission branches.",
+      "required_corrective_action": "Keep private checkpoint refs and local Git metadata private. No public history rewrite is required for this finding; do not perform destructive cleanup merely to fix the earlier classification error.",
+      "fresh_execution_required": false,
+      "fresh_execution_verified": true
+    },
+    {
+      "id": "GIT-04",
+      "section": "Git security (5)",
+      "official_requirement": "Do not commit personal passwords, API tokens, credentials or other secrets.",
+      "actual_implementation": "All 354 local blob objects across 127 commit objects were scanned, including reachable, reflog-only and dangling content. No recognizable personal secret or live token was found. Public course demo credentials were classified separately; their presence is expected in the original API and lab instructions. This scan is evidence, not a mathematical guarantee that no unknown-format secret exists.",
+      "supporting_files": [
+        "week8/audit/history-security.py",
+        "week8/audit/history-security.json",
+        "week8/audit/history-security.txt"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "No secret-related deduction identified by the executed scan; historical full-ID privacy is assessed separately.",
+      "required_corrective_action": "None for personal secrets identified in this audit.",
+      "fresh_execution_required": false,
+      "fresh_execution_verified": true
+    },
+    {
+      "id": "GIT-05",
+      "section": "Git security (5)",
+      "official_requirement": "Exclude Python caches, local credentials, private keys, temporary files and unnecessary local environments from Git.",
+      "actual_implementation": "The original ignore file excluded Python caches only. During this audit it was expanded to cover local .env files, common credential/private-key files, .aws, virtual environments, pytest caches and disposable temporary/log files. Ignore probes passed; intentionally required JSON and text evidence remains trackable.",
+      "supporting_files": [
+        ".gitignore",
+        "week8/audit/history_security.py",
+        "week8/audit/history-security.json"
+      ],
+      "status": "PASS",
+      "potential_mark_deduction": "None after the correction.",
+      "required_corrective_action": "Commit the verified ignore-file change with the final audit updates.",
+      "fresh_execution_required": false,
+      "fresh_execution_verified": true
+    }
+  ],
+  "material_issues": [
+    "A repeated token-expiry retry defect was reproduced and minimally fixed; deterministic and real API checks passed afterward.",
+    "The practice Step 0 IETF directory listing was added and executed; final practice suite is 40/40.",
+    "Credential/temporary-file ignore gaps were corrected and verified.",
+    "No original completed Week 7 coursework exists in inspected local Git objects; the student confirmed no other copy is available. Historical continuity remains unverified; the honest fallback explanation is retained.",
+    "A preliminary privacy classification was corrected: public branch history and current files contain zero full-ID matches. The nine checkpoint-ref and 34 reflog/dangling-only occurrences are private local data, not published exposure. No public history rewrite is required.",
+    "Personal practice completion under Level 2 and assignment design/runs/evidence ownership and defense under Level 3 remain unverified."
+  ],
+  "g5_assessment": "No material incorrect answer found across all six G5 questions after comparing the actual model, client, unchanged official API source and the fresh host-bits experiment.",
+  "practice_assessment": "All substantive technical Steps 0-7 and all five wrap-up answers are present as worked examples; the final fresh practice suite passed 40/40 assertions. These do not establish personally completed student work under Level 2.",
+  "grade_note": "No 100/100 eligibility claim is justified while original Week 7 continuity, proof of incremental implementation and mandatory personal academic-compliance items remain unverified. Technical rubric evidence is strong after the correction; no public historical full-ID exposure was found. Final marks remain the lecturer's decision.",
+  "fresh_execution_summary": {
+    "run_lab_ps1_exit": 0,
+    "submitted_tests_passed": 31,
+    "submitted_tests_total": 31,
+    "practice_assertions_passed": 40,
+    "practice_assertions_total": 40,
+    "independent_assertions_passed": 109,
+    "independent_assertions_total": 109,
+    "new_direct_schema_cases": 96,
+    "api_compatibility_scenarios_passed": 3,
+    "api_compatibility_scenarios_total": 3
+  }
+}

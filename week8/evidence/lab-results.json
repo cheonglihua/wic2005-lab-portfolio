@@ -20,6 +20,16 @@
     "passed": true
   },
   {
+    "case": "Step 0: installed IETF modules",
+    "command": [
+      "ls",
+      "/usr/local/share/yang/modules/ietf"
+    ],
+    "exit": 0,
+    "expected_accept": true,
+    "passed": true
+  },
+  {
     "case": "Step 1: real interface tree",
     "command": [
       "pyang",

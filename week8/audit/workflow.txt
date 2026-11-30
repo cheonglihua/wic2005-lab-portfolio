@@ -1,0 +1,101 @@
+Compose now can delegate build to bake for better performances
+Just set COMPOSE_BAKE=true
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [yanglab internal] load build definition from Dockerfile
+#1 transferring dockerfile: 259B 0.0s done
+#1 DONE 0.0s
+
+#2 [yanglab internal] load metadata for docker.io/library/python:3.12
+#2 DONE 0.0s
+
+#3 [yanglab internal] load .dockerignore
+#3 transferring context: 54B done
+#3 DONE 0.0s
+
+#4 [yanglab 1/3] FROM docker.io/library/python:3.12@sha256:9dd21fafb95870b99f9faa703a947d08feeb673048ad556e92ce503d0c086a95
+#4 resolve docker.io/library/python:3.12@sha256:9dd21fafb95870b99f9faa703a947d08feeb673048ad556e92ce503d0c086a95 0.0s done
+#4 DONE 0.0s
+
+#5 [yanglab 2/3] RUN pip install --no-cache-dir pyang==2.7.1 PyYAML requests     && apt-get update     && apt-get install -y --no-install-recommends libyang3-tools     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [yanglab 3/3] WORKDIR /lab
+#6 CACHED
+
+#7 [yanglab] exporting to image
+#7 exporting layers 0.0s done
+#7 exporting manifest sha256:77aa90236d59888fd787d24347ce5609d8a21210c03e86ba078a70111b0464c6 done
+#7 exporting config sha256:f033e16bb0e23666910d2827ed68f3a237d9cf477daad1380e07cdfda35dfc30 done
+#7 exporting attestation manifest sha256:218df6c1c2904bd1f16dad95247862dcb012eac5cc0fa2ddf3148f80ef51f97e
+#7 exporting attestation manifest sha256:218df6c1c2904bd1f16dad95247862dcb012eac5cc0fa2ddf3148f80ef51f97e 0.2s done
+#7 exporting manifest list sha256:774356289de0f8ccbe361745ba88d6f5abdedd53cffcb2fbccd7a6d785b7e477 0.0s done
+#7 naming to docker.io/library/wic2005-week8-yanglab:latest done
+#7 unpacking to docker.io/library/wic2005-week8-yanglab:latest 0.1s done
+#7 DONE 0.4s
+
+#8 [yanglab] resolving provenance for metadata file
+#8 DONE 0.0s
+ yanglab  Built
+ Network wic2005-week8_default  Creating
+ Network wic2005-week8_default  Created
+ Container wic2005-week8-api-1  Creating
+ Container wic2005-week8-api-1  Created
+ Container wic2005-week8-yanglab-1  Creating
+ Container wic2005-week8-yanglab-1  Created
+ Container wic2005-week8-api-1  Starting
+ Container wic2005-week8-api-1  Started
+ Container wic2005-week8-yanglab-1  Starting
+ Container wic2005-week8-yanglab-1  Started
+Assignment evidence recorded; every assertion passed.
+PASS: Tool version: pyang
+PASS: Tool version: yanglint
+PASS: Step 0: installed IETF modules
+PASS: Step 1: real interface tree
+PASS: Step 1: IANA Ethernet identity
+PASS: Step 2: IP augment tree
+PASS: Step 2: address subtree
+PASS: Step 3: personalised interfaces
+PASS: Step 3: reject prefix-33
+PASS: Step 3: reject identity
+PASS: Step 3: reject address
+PASS: Step 3: reject missing-name
+PASS: Step 4: strict VLAN module
+PASS: Step 4: VLAN tree
+PASS: Step 4: good VLAN data
+PASS: Step 4: reject vlans-bad-name.json
+PASS: Step 4: reject vlans-bad-port.json
+PASS: Step 4: reject vlans-bad-range.json
+PASS: Step 4: reject vlans-bad-voice.json
+PASS: Step 5: strict Wi-Fi initial module
+PASS: Step 5: initial Wi-Fi tree
+PASS: Step 5: strict submitted Wi-Fi module
+PASS: Step 5: good Wi-Fi data
+PASS: Step 5: reject wifi-bad-1.json
+PASS: Step 5: reject wifi-bad-2.json
+PASS: Step 6: VLAN state rejected as config
+PASS: Step 6: VLAN state accepted as all data
+PASS: Step 6: interfaces incomplete as all data
+PASS: Step 6: clients rejected as config
+PASS: Step 6: clients accepted as all data
+PASS: Step 7: optional max-clients compatible
+PASS: Step 7: update check mandatory
+PASS: Step 7: update check removed
+PASS: Step 7: update check length
+PASS: Step 7: old model accepts open network without passphrase
+PASS: Step 7: mandatory change rejects old data
+PASS: Step 7: old model accepts hidden
+PASS: Step 7: removed leaf rejects old data
+PASS: Step 7: old model accepts eight-character passphrase
+PASS: Step 7: narrowed length rejects old data
+All 40 practice assertions passed; evidence/lab.txt saved.
+ Container wic2005-week8-yanglab-1  Stopping
+ Container wic2005-week8-yanglab-1  Stopped
+ Container wic2005-week8-yanglab-1  Removing
+ Container wic2005-week8-yanglab-1  Removed
+ Container wic2005-week8-api-1  Stopping
+ Container wic2005-week8-api-1  Stopped
+ Container wic2005-week8-api-1  Removing
+ Container wic2005-week8-api-1  Removed
+ Network wic2005-week8_default  Removing
+ Network wic2005-week8_default  Removed

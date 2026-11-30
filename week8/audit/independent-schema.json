@@ -1,0 +1,1394 @@
+{
+  "executed_on_client_date": "2026-12-01",
+  "new_schema_cases": 96,
+  "passed": 109,
+  "total": 109,
+  "results": [
+    {
+      "case": "strict-submitted-module",
+      "command": [
+        "pyang",
+        "--strict",
+        "/lab/wic2005-intent.yang"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "pyang-version",
+      "command": [
+        "pyang",
+        "--version"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "yanglint-version",
+      "command": [
+        "yanglint",
+        "--version"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "valid-independent-baseline",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-2-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-4094-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-0-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-1-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-4095-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-65535-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-id--1-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-2.5-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-true-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-invalid-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-missing",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-id-duplicate",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-six-exactly",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "vlan-five",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-seven",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "vlans-list-missing",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-valid-1-a",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-valid-4-A0_-",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-valid-32-NNNN",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-invalid-''",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-invalid-'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN'",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-invalid-'bad name'",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-invalid-'bad.name'",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-invalid-'bad/name'",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-invalid-'bad\\n'",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-invalid-'bad\u00e9'",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "vlan-name-missing",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "acl-four-exactly",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "acl-three",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "acl-list-missing",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "description-missing",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "description-empty",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "description-duplicate",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "description-long-not-artificially-limited",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "acl-action-missing",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "acl-src-missing",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "acl-dst-missing",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "action-not-enumeration",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "no-permit-xpath",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "no-deny-xpath",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "no-port-xpath",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "protocol-invalid",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "protocol-tcp-without-port-valid",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "protocol-udp-without-port-valid",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "protocol-any-without-port-valid",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "protocol-icmp-without-port-valid",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "protocol-default-any-without-port",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "protocol-default-any-with-port-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "port-on-icmp-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "port-on-any-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "port-on-tcp-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "port-on-udp-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "port-1-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "port-65535-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "port-0-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "port-65536-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "port--1-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "port-0.5-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "port-true-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "port-https-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "src-10.3.0.0/16-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "src-10.3.0.0/17-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "src-10.3.128.0/17-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "src-10.3.255.255/32-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "src-10.4.0.0/16-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "src-10.30.0.0/16-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "src-11.3.0.0/16-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "src-10.3.0.0/15-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "src-10.3.0.0/0-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "src-10.3.0.0/33-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "src-10.3.1.2-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "src-10.3.1.300/32-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "src-fd00:4903::/32-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "src-10.03.0.0/16-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "dst-10.3.0.0/16-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "dst-10.3.0.0/17-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "dst-10.3.128.0/17-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "dst-10.3.255.255/32-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "dst-10.4.0.0/16-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "dst-10.30.0.0/16-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "dst-11.3.0.0/16-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "dst-10.3.0.0/15-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "dst-10.3.0.0/0-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "dst-10.3.0.0/33-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "dst-10.3.1.2-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "dst-10.3.1.300/32-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "dst-fd00:4903::/32-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "dst-10.03.0.0/16-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "owner-suffix-missing",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "owner-suffix-wrong",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "owner-suffix-not-substring",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "log-true-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "log-false-accepted",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "log-invalid-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "unknown-leaf-preserved-and-rejected",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/mutation.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "compatible-current-vs-old",
+      "command": [
+        "pyang",
+        "-P",
+        "/usr/local/share/yang/modules/ietf",
+        "--check-update-from",
+        "/lab/old/wic2005-intent.yang",
+        "/lab/wic2005-intent.yang"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "breaking-scratch-vs-old",
+      "command": [
+        "pyang",
+        "-P",
+        "/usr/local/share/yang/modules/ietf",
+        "--check-update-from",
+        "/lab/old/wic2005-intent.yang",
+        "/lab/scratch/wic2005-intent.yang"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "old-module-accepts-original-data",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/old/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/baseline.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "old-module-rejects-new-log",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/old/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/baseline.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "new-module-accepts-new-log",
+      "command": [
+        "yanglint",
+        "-t",
+        "config",
+        "/lab/wic2005-intent.yang",
+        "/tmp/tmplab_8hsb/baseline.json"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "invalid-json-still-emitted",
+      "command": [
+        "python3",
+        "/lab/validate.py",
+        "/tmp/tmplab_8hsb/bad.yaml",
+        "--emit-json",
+        "/tmp/tmplab_8hsb/emitted.json"
+      ],
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "case": "invalid-emission-preserves-all-values",
+      "passed": true
+    },
+    {
+      "case": "valid-cli-exit-zero",
+      "command": [
+        "python3",
+        "/lab/validate.py",
+        "/tmp/tmplab_8hsb/good.yaml"
+      ],
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "case": "invalid-gate-credentials-False",
+      "exit": 1,
+      "http_requests": 0,
+      "passed": true
+    },
+    {
+      "case": "invalid-gate-credentials-True",
+      "exit": 1,
+      "http_requests": 0,
+      "passed": true
+    }
+  ]
+}
