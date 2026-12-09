@@ -1,0 +1,23 @@
+name: wic2005-week7
+services:
+  api:
+    image: python:3.12
+    working_dir: /lab
+    command: python3 labapi.py --id 4903
+    volumes:
+      - .:/lab:ro
+    networks:
+      - apilab
+  client:
+    build: .
+    working_dir: /lab
+    command: sleep infinity
+    volumes:
+      - .:/lab
+    depends_on:
+      - api
+    networks:
+      - apilab
+networks:
+  apilab:
+    name: apilab

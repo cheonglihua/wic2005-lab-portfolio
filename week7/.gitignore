@@ -1,0 +1,3 @@
+# Disposable server output: evidence is recorded explicitly as text instead.
+*.server-output
+__pycache__/

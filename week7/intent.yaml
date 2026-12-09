@@ -1,0 +1,19 @@
+# Campus study hub, derived from the existing portfolio's student suffix 4903.
+# Whole desired state: remove anything else except the API-owned VLAN 1.
+student_id_last4: "4903"
+
+vlans:
+  - {id: 10, name: staff}
+  - {id: 20, name: applications}
+  - {id: 30, name: guests}
+  - {id: 40, name: management}
+  - {id: 50, name: iot_sensors}
+  - {id: 60, name: shared-services}
+
+# Ordered: specific permissions and denials precede the broader guest denial.
+acl:
+  - {action: deny, src: 10.3.30.0/24, dst: 10.3.40.0/24, protocol: tcp, port: 22, description: guests-no-admin-ssh}
+  - {action: permit, src: 10.3.10.0/24, dst: 10.3.20.10/32, protocol: tcp, port: 443, description: staff-app-https}
+  - {action: permit, src: 10.3.50.0/24, dst: 10.3.60.53/32, protocol: udp, port: 53, description: sensors-internal-dns}
+  - {action: permit, src: 10.3.40.0/24, dst: 10.3.20.10/32, protocol: icmp, description: management-app-ping}
+  - {action: deny, src: 10.3.30.0/24, dst: 10.3.0.0/16, protocol: any, description: guests-no-campus}
