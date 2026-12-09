@@ -24,8 +24,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Focused regression tests failed.' }
     docker compose exec -T -e LAB_USERNAME -e LAB_PASSWORD client python3 check_network.py
     if ($LASTEXITCODE -ne 0) { throw 'Cross-container sync checks failed.' }
-    docker compose exec -T -e LAB_USERNAME -e LAB_PASSWORD -e LAB_VIEWER_PASSWORD client python3 -u record_evidence.py
-    if ($LASTEXITCODE -ne 0) { throw 'Real HTTP lab evidence checks failed; inspect the partial transcripts.' }
+    python record_docker.py
+    if ($LASTEXITCODE -ne 0) { throw 'Two-container lab evidence checks failed; inspect the partial transcripts.' }
 } finally {
     docker compose down
     Pop-Location

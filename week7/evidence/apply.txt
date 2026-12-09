@@ -1,9 +1,9 @@
-Recorded UTC: 2026-12-09T17:55:27.240348+00:00
+Recorded UTC: 2026-12-09T18:11:26.340796+00:00
 Python: 3.12.16
 Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
-Mode: real HTTP; unmodified labapi.py subprocess
+Mode: real HTTP; Docker client -> separate API container via http://api:8000
 Fresh API --id 4903 --token-ttl 600 --rate 5
-Base URL: http://127.0.0.1:49645
+Base URL: http://api:8000
 
 PUT /api/v1/lab/chaos
 {"lose_responses": 0.3, "errors_503": 0.2}
@@ -11,6 +11,9 @@ PUT /api/v1/lab/chaos
 $ python sync.py intent.yaml
 VALID: intent.yaml; student suffix 4903.
 Logged in as netops
+Retry GET /api/v1/vlans: HTTP 503; waiting 1.00s plus jitter
+Retry GET /api/v1/vlans: HTTP 503; waiting 2.00s plus jitter
+Retry GET /api/v1/vlans: HTTP 503; waiting 4.00s plus jitter
 PLAN: 12 change(s)
   PUT /api/v1/vlans/10 {"id": 10, "name": "staff"}
   PUT /api/v1/vlans/20 {"id": 20, "name": "applications"}
@@ -24,15 +27,18 @@ PLAN: 12 change(s)
   POST /api/v1/acl/entries {"action": "permit", "description": "sensors-internal-dns", "dst": "10.3.60.53/32", "port": 53, "protocol": "udp", "src": "10.3.50.0/24"}
   POST /api/v1/acl/entries {"action": "permit", "description": "management-app-ping", "dst": "10.3.20.10/32", "port": null, "protocol": "icmp", "src": "10.3.40.0/24"}
   POST /api/v1/acl/entries {"action": "deny", "description": "guests-no-campus", "dst": "10.3.0.0/16", "port": null, "protocol": "any", "src": "10.3.30.0/24"}
-Retry PUT /api/v1/vlans/10: response lost or connection unavailable
 Retry PUT /api/v1/vlans/30: HTTP 503; waiting 1.00s plus jitter
+Retry PUT /api/v1/vlans/50: HTTP 503; waiting 1.00s plus jitter
+Retry PUT /api/v1/vlans/50: response lost or connection unavailable
+Retry PUT /api/v1/vlans/50: response lost or connection unavailable
+Retry PUT /api/v1/vlans/50: response lost or connection unavailable
 Retry DELETE /api/v1/vlans/99: HTTP 503; waiting 1.00s plus jitter
-Retry POST /api/v1/acl/entries: HTTP 429; waiting 1.00s plus jitter
-Retry POST /api/v1/acl/entries: HTTP 503; waiting 2.00s plus jitter
+Retry DELETE /api/v1/vlans/99: response lost or connection unavailable
 Retry POST /api/v1/acl/entries: response lost or connection unavailable
-Retry GET /api/v1/acl/entries: HTTP 503; waiting 1.00s plus jitter
+Retry POST /api/v1/acl/entries: response lost or connection unavailable
+Retry POST /api/v1/acl/entries: response lost or connection unavailable
 MATCH: VLANs and ordered ACL match intent; VLAN 1 preserved.
-HTTP requests including login/retries: 24
+HTTP requests including login/retries: 30
 
 Exit code: 0
 
@@ -42,7 +48,7 @@ GET /api/v1/lab/audit
   "items": [
     {
       "seq": 1,
-      "time": "17:55:57",
+      "time": "18:11:34",
       "method": "PUT",
       "path": "/api/v1/vlans/10",
       "status": 200,
@@ -50,7 +56,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 2,
-      "time": "17:55:58",
+      "time": "18:11:34",
       "method": "PUT",
       "path": "/api/v1/vlans/20",
       "status": 200,
@@ -58,7 +64,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 3,
-      "time": "17:55:59",
+      "time": "18:11:35",
       "method": "PUT",
       "path": "/api/v1/vlans/30",
       "status": 201,
@@ -66,7 +72,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 4,
-      "time": "17:55:59",
+      "time": "18:11:35",
       "method": "PUT",
       "path": "/api/v1/vlans/40",
       "status": 201,
@@ -74,7 +80,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 5,
-      "time": "17:55:59",
+      "time": "18:11:36",
       "method": "PUT",
       "path": "/api/v1/vlans/50",
       "status": 201,
@@ -82,7 +88,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 6,
-      "time": "17:55:59",
+      "time": "18:11:50",
       "method": "PUT",
       "path": "/api/v1/vlans/60",
       "status": 201,
@@ -90,7 +96,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 7,
-      "time": "17:56:01",
+      "time": "18:11:51",
       "method": "DELETE",
       "path": "/api/v1/vlans/99",
       "status": 204,
@@ -98,7 +104,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 8,
-      "time": "17:56:01",
+      "time": "18:11:54",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,
@@ -106,7 +112,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 9,
-      "time": "17:56:01",
+      "time": "18:11:55",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,
@@ -114,7 +120,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 10,
-      "time": "17:56:01",
+      "time": "18:11:55",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,
@@ -122,7 +128,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 11,
-      "time": "17:56:01",
+      "time": "18:11:55",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,
@@ -130,7 +136,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 12,
-      "time": "17:56:04",
+      "time": "18:11:56",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,

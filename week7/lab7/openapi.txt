@@ -1,7 +1,7 @@
-Recorded UTC: 2026-12-09T17:55:27.240348+00:00
+Recorded UTC: 2026-12-09T18:10:16.021247+00:00
 Python: 3.12.16
 Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
-Mode: real HTTP; unmodified labapi.py subprocess
+Mode: real HTTP; Docker client -> separate API container via http://api:8000
 Step 7: answers extracted from the live /openapi.json; site-filtered request.
 
 Maximum limit: 50
@@ -9,7 +9,7 @@ Individual ACL methods: DELETE, GET
 Idempotency-Key: A unique key for this change. Retrying with the same key and the same body returns the first result instead of adding the entry again (response header Idempotent-Replayed: true). The same key with a different body is rejected with 422.
 Documented sites: kl-hq, pj-dc, penang, johor
 
-GET $LAB_API_URL/api/v1/devices?site=kl-hq&limit=50
+$ curl -i -X GET "$LAB_API_URL/api/v1/devices?site=kl-hq&limit=50" -H "Authorization: Bearer $LAB_API_TOKEN"
 HTTP/1.1 200 OK
 Content-Type: application/json
 X-Total-Count: 51
@@ -366,371 +366,24 @@ X-Total-Count: 51
       "os_version": "17.10.1"
     }
   ],
-  "next": "http://127.0.0.1:60107/api/v1/devices?limit=50&cursor=c3cta2wtaHEtMDUw&site=kl-hq"
+  "next": "http://api:8000/api/v1/devices?limit=50&cursor=c3cta2wtaHEtMDUw&site=kl-hq"
 }
 
-$ curl -i "$LAB_API_URL/api/v1/devices?site=kl-hq&limit=50" -H "Authorization: Bearer $LAB_API_TOKEN"
+$ curl -i -X GET "$LAB_API_URL/api/v1/devices?limit=50&cursor=c3cta2wtaHEtMDUw&site=kl-hq" -H "Authorization: Bearer $LAB_API_TOKEN"
 HTTP/1.1 200 OK
-Server: labapi/1.0 Python/3.12.16
-Date: Wed, 09 Dec 2026 17:55:46 GMT
 Content-Type: application/json
-Content-Length: 7916
 X-Total-Count: 51
-
 {
   "items": [
     {
-      "name": "sw-kl-hq-001",
+      "name": "sw-kl-hq-051",
       "site": "kl-hq",
       "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.1",
-      "os_version": "17.12.5"
-    },
-    {
-      "name": "sw-kl-hq-002",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.2",
-      "os_version": "17.6.4"
-    },
-    {
-      "name": "sw-kl-hq-003",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.3",
-      "os_version": "17.12.1"
-    },
-    {
-      "name": "sw-kl-hq-004",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.4",
-      "os_version": "17.5.3"
-    },
-    {
-      "name": "sw-kl-hq-005",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.5",
-      "os_version": "17.12.3"
-    },
-    {
-      "name": "sw-kl-hq-006",
-      "site": "kl-hq",
-      "model": "C9300-48P",
-      "mgmt_ip": "10.3.200.6",
-      "os_version": "17.6.5"
-    },
-    {
-      "name": "sw-kl-hq-007",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.7",
-      "os_version": "17.5.1"
-    },
-    {
-      "name": "sw-kl-hq-008",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.8",
-      "os_version": "17.11.3"
-    },
-    {
-      "name": "sw-kl-hq-009",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.9",
-      "os_version": "17.12.3"
-    },
-    {
-      "name": "sw-kl-hq-010",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.10",
-      "os_version": "17.12.5"
-    },
-    {
-      "name": "sw-kl-hq-011",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.11",
-      "os_version": "17.11.3"
-    },
-    {
-      "name": "sw-kl-hq-012",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.12",
-      "os_version": "17.8.3"
-    },
-    {
-      "name": "sw-kl-hq-013",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.13",
-      "os_version": "17.5.3"
-    },
-    {
-      "name": "sw-kl-hq-014",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.14",
-      "os_version": "17.7.5"
-    },
-    {
-      "name": "sw-kl-hq-015",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.15",
-      "os_version": "17.8.2"
-    },
-    {
-      "name": "sw-kl-hq-016",
-      "site": "kl-hq",
-      "model": "C9300-48P",
-      "mgmt_ip": "10.3.200.16",
+      "mgmt_ip": "10.3.200.51",
       "os_version": "17.3.5"
-    },
-    {
-      "name": "sw-kl-hq-017",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.17",
-      "os_version": "17.9.3"
-    },
-    {
-      "name": "sw-kl-hq-018",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.18",
-      "os_version": "17.6.1"
-    },
-    {
-      "name": "sw-kl-hq-019",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.19",
-      "os_version": "17.11.3"
-    },
-    {
-      "name": "sw-kl-hq-020",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.20",
-      "os_version": "17.9.5"
-    },
-    {
-      "name": "sw-kl-hq-021",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.21",
-      "os_version": "17.3.5"
-    },
-    {
-      "name": "sw-kl-hq-022",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.22",
-      "os_version": "17.4.5"
-    },
-    {
-      "name": "sw-kl-hq-023",
-      "site": "kl-hq",
-      "model": "C9300-48P",
-      "mgmt_ip": "10.3.200.23",
-      "os_version": "17.7.2"
-    },
-    {
-      "name": "sw-kl-hq-024",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.24",
-      "os_version": "17.3.1"
-    },
-    {
-      "name": "sw-kl-hq-025",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.25",
-      "os_version": "17.4.3"
-    },
-    {
-      "name": "sw-kl-hq-026",
-      "site": "kl-hq",
-      "model": "C9300-48P",
-      "mgmt_ip": "10.3.200.26",
-      "os_version": "17.5.5"
-    },
-    {
-      "name": "sw-kl-hq-027",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.27",
-      "os_version": "17.3.5"
-    },
-    {
-      "name": "sw-kl-hq-028",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.28",
-      "os_version": "17.6.5"
-    },
-    {
-      "name": "sw-kl-hq-029",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.29",
-      "os_version": "17.11.3"
-    },
-    {
-      "name": "sw-kl-hq-030",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.30",
-      "os_version": "17.5.2"
-    },
-    {
-      "name": "sw-kl-hq-031",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.31",
-      "os_version": "17.4.1"
-    },
-    {
-      "name": "sw-kl-hq-032",
-      "site": "kl-hq",
-      "model": "C9300-48P",
-      "mgmt_ip": "10.3.200.32",
-      "os_version": "17.11.1"
-    },
-    {
-      "name": "sw-kl-hq-033",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.33",
-      "os_version": "17.7.3"
-    },
-    {
-      "name": "sw-kl-hq-034",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.34",
-      "os_version": "17.12.5"
-    },
-    {
-      "name": "sw-kl-hq-035",
-      "site": "kl-hq",
-      "model": "ISR4331",
-      "mgmt_ip": "10.3.200.35",
-      "os_version": "17.12.2"
-    },
-    {
-      "name": "sw-kl-hq-036",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.36",
-      "os_version": "17.9.5"
-    },
-    {
-      "name": "sw-kl-hq-037",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.37",
-      "os_version": "17.6.3"
-    },
-    {
-      "name": "sw-kl-hq-038",
-      "site": "kl-hq",
-      "model": "C9300-48P",
-      "mgmt_ip": "10.3.200.38",
-      "os_version": "17.10.1"
-    },
-    {
-      "name": "sw-kl-hq-039",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.39",
-      "os_version": "17.7.2"
-    },
-    {
-      "name": "sw-kl-hq-040",
-      "site": "kl-hq",
-      "model": "C9300-48P",
-      "mgmt_ip": "10.3.200.40",
-      "os_version": "17.4.1"
-    },
-    {
-      "name": "sw-kl-hq-041",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.41",
-      "os_version": "17.8.4"
-    },
-    {
-      "name": "sw-kl-hq-042",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.42",
-      "os_version": "17.4.3"
-    },
-    {
-      "name": "sw-kl-hq-043",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.43",
-      "os_version": "17.10.3"
-    },
-    {
-      "name": "sw-kl-hq-044",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.44",
-      "os_version": "17.5.2"
-    },
-    {
-      "name": "sw-kl-hq-045",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.45",
-      "os_version": "17.5.4"
-    },
-    {
-      "name": "sw-kl-hq-046",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.46",
-      "os_version": "17.7.4"
-    },
-    {
-      "name": "sw-kl-hq-047",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.47",
-      "os_version": "17.9.4"
-    },
-    {
-      "name": "sw-kl-hq-048",
-      "site": "kl-hq",
-      "model": "C9300-48P",
-      "mgmt_ip": "10.3.200.48",
-      "os_version": "17.5.2"
-    },
-    {
-      "name": "sw-kl-hq-049",
-      "site": "kl-hq",
-      "model": "C9200L-24T",
-      "mgmt_ip": "10.3.200.49",
-      "os_version": "17.7.3"
-    },
-    {
-      "name": "sw-kl-hq-050",
-      "site": "kl-hq",
-      "model": "N9K-C93180YC",
-      "mgmt_ip": "10.3.200.50",
-      "os_version": "17.10.1"
     }
   ],
-  "next": "http://127.0.0.1:60107/api/v1/devices?limit=50&cursor=c3cta2wtaHEtMDUw&site=kl-hq"
+  "next": null
 }
 
-Exit code: 0
+PASS: actual curl followed both site-filtered pages and listed all 51 unique KL-HQ devices.

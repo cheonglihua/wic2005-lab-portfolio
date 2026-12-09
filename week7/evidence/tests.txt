@@ -13,6 +13,6 @@ test_second_run_normalizes_defaults_and_ignores_server_ids (test_sync.SyncTests.
 test_unkeyed_post_is_not_retried_after_ambiguous_failure (test_sync.SyncTests.test_unkeyed_post_is_not_retried_after_ambiguous_failure) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.078s
+Ran 13 tests in 0.206s
 
 OK

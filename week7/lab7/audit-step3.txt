@@ -1,11 +1,10 @@
-Recorded UTC: 2026-12-09T17:55:27.240348+00:00
+Recorded UTC: 2026-12-09T18:10:16.021247+00:00
 Python: 3.12.16
 Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
-Mode: real HTTP; unmodified labapi.py subprocess
+Mode: real HTTP; Docker client -> separate API container via http://api:8000
 Step 3: repeated PUT, DELETE, unkeyed POST and keyed POST.
 
-PUT $LAB_API_URL/api/v1/vlans/30
-Body: {"name": "guests"}
+$ curl -i -X PUT "$LAB_API_URL/api/v1/vlans/30" -H "Authorization: Bearer $LAB_API_TOKEN" -H 'Content-Type: application/json' --data-raw '{"name": "guests"}'
 HTTP/1.1 201 Created
 Content-Type: application/json
 Location: /api/v1/vlans/30
@@ -14,8 +13,7 @@ Location: /api/v1/vlans/30
   "name": "guests"
 }
 
-PUT $LAB_API_URL/api/v1/vlans/30
-Body: {"name": "guests"}
+$ curl -i -X PUT "$LAB_API_URL/api/v1/vlans/30" -H "Authorization: Bearer $LAB_API_TOKEN" -H 'Content-Type: application/json' --data-raw '{"name": "guests"}'
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -23,18 +21,17 @@ Content-Type: application/json
   "name": "guests"
 }
 
-DELETE $LAB_API_URL/api/v1/vlans/99
+$ curl -i -X DELETE "$LAB_API_URL/api/v1/vlans/99" -H "Authorization: Bearer $LAB_API_TOKEN"
 HTTP/1.1 204 No Content
 
-DELETE $LAB_API_URL/api/v1/vlans/99
+$ curl -i -X DELETE "$LAB_API_URL/api/v1/vlans/99" -H "Authorization: Bearer $LAB_API_TOKEN"
 HTTP/1.1 404 Not Found
 Content-Type: application/json
 {
   "error": "VLAN 99 not found"
 }
 
-POST $LAB_API_URL/api/v1/acl/entries
-Body: {"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+$ curl -i -X POST "$LAB_API_URL/api/v1/acl/entries" -H "Authorization: Bearer $LAB_API_TOKEN" -H 'Content-Type: application/json' --data-raw '{"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}'
 HTTP/1.1 201 Created
 Content-Type: application/json
 Location: /api/v1/acl/entries/1
@@ -48,8 +45,7 @@ Location: /api/v1/acl/entries/1
   "description": "guests-no-ssh"
 }
 
-POST $LAB_API_URL/api/v1/acl/entries
-Body: {"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+$ curl -i -X POST "$LAB_API_URL/api/v1/acl/entries" -H "Authorization: Bearer $LAB_API_TOKEN" -H 'Content-Type: application/json' --data-raw '{"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}'
 HTTP/1.1 201 Created
 Content-Type: application/json
 Location: /api/v1/acl/entries/2
@@ -63,9 +59,7 @@ Location: /api/v1/acl/entries/2
   "description": "guests-no-ssh"
 }
 
-POST $LAB_API_URL/api/v1/acl/entries
-Body: {"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
-Idempotency-Key: guests-no-ssh-1
+$ curl -i -X POST "$LAB_API_URL/api/v1/acl/entries" -H "Authorization: Bearer $LAB_API_TOKEN" -H 'Content-Type: application/json' --data-raw '{"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}' -H 'Idempotency-Key: guests-no-ssh-1'
 HTTP/1.1 201 Created
 Content-Type: application/json
 Location: /api/v1/acl/entries/3
@@ -79,9 +73,7 @@ Location: /api/v1/acl/entries/3
   "description": "guests-no-ssh"
 }
 
-POST $LAB_API_URL/api/v1/acl/entries
-Body: {"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
-Idempotency-Key: guests-no-ssh-1
+$ curl -i -X POST "$LAB_API_URL/api/v1/acl/entries" -H "Authorization: Bearer $LAB_API_TOKEN" -H 'Content-Type: application/json' --data-raw '{"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}' -H 'Idempotency-Key: guests-no-ssh-1'
 HTTP/1.1 201 Created
 Content-Type: application/json
 Location: /api/v1/acl/entries/3
@@ -102,7 +94,7 @@ GET /api/v1/lab/audit
   "items": [
     {
       "seq": 1,
-      "time": "17:55:30",
+      "time": "18:10:19",
       "method": "PUT",
       "path": "/api/v1/vlans/30",
       "status": 201,
@@ -110,7 +102,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 2,
-      "time": "17:55:30",
+      "time": "18:10:19",
       "method": "DELETE",
       "path": "/api/v1/vlans/99",
       "status": 204,
@@ -118,7 +110,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 3,
-      "time": "17:55:31",
+      "time": "18:10:20",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,
@@ -126,7 +118,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 4,
-      "time": "17:55:31",
+      "time": "18:10:20",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,
@@ -134,7 +126,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 5,
-      "time": "17:55:31",
+      "time": "18:10:20",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,

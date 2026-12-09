@@ -1,8 +1,8 @@
 [
     {
         "Name": "apilab",
-        "Id": "a73787ca1caca67be2a207a093899838a4d71d46624c304c60b9f1e2e78ca10c",
-        "Created": "2026-12-09T17:53:01.361012773Z",
+        "Id": "e45330109929395201066291961171afa1d97a79d883f628ae93295014285789",
+        "Created": "2026-12-09T18:09:12.831724936Z",
         "Scope": "local",
         "Driver": "bridge",
         "EnableIPv4": true,
@@ -25,17 +25,17 @@
         },
         "ConfigOnly": false,
         "Containers": {
-            "80d9b950de1212067e03f813df2f7d42e51d9f96e9ea29839c6328673a811bdc": {
+            "a01a9cf0665682c3e11ed4af60754d87b3d8c797cf71b2821427883ca8c01f26": {
                 "Name": "wic2005-week7-client-1",
-                "EndpointID": "e9a2864582bf5a3a1c03f6531453edd9a3cf854a52708d6b387fbfb2db2fb4ef",
-                "MacAddress": "a6:05:84:58:b5:e2",
+                "EndpointID": "a5732be7d66647210dfc644b225a87943c84a0faf1216f16f893f94919e6065b",
+                "MacAddress": "8a:5e:db:f8:55:f0",
                 "IPv4Address": "172.19.0.3/16",
                 "IPv6Address": ""
             },
-            "e00496efc5b91351a30215a49b712a43aa615946c253b9cd50ddeee64b150d8c": {
+            "b5701b45aa39b177c7641d42591c5fc6cfb6c927d66e22acd7c525b48700ce7b": {
                 "Name": "wic2005-week7-api-1",
-                "EndpointID": "1f23abb8164c23c05fadf53fdd573ae25440c98f62e83aa0db093dbcc89ea829",
-                "MacAddress": "72:fa:09:08:3e:06",
+                "EndpointID": "a3dd584ade0298be38011a7134032a0b456894022a46fc355161152da522fcff",
+                "MacAddress": "92:3b:b5:68:5f:2a",
                 "IPv4Address": "172.19.0.2/16",
                 "IPv6Address": ""
             }

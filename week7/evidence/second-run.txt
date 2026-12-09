@@ -1,7 +1,7 @@
-Recorded UTC: 2026-12-09T17:55:27.240348+00:00
+Recorded UTC: 2026-12-09T18:11:59.227426+00:00
 Python: 3.12.16
 Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
-Mode: real HTTP; unmodified labapi.py subprocess
+Mode: real HTTP; Docker client -> separate API container via http://api:8000
 Same API process and state as apply.txt; chaos remains enabled.
 
 GET /api/v1/lab/chaos
@@ -12,8 +12,8 @@ Audit writes before second run: 12
 $ python sync.py intent.yaml
 VALID: intent.yaml; student suffix 4903.
 Logged in as netops
+Retry GET /api/v1/vlans: HTTP 503; waiting 1.00s plus jitter
 PLAN: 0 change(s)
-Retry GET /api/v1/acl/entries: HTTP 503; waiting 1.00s plus jitter
 MATCH: VLANs and ordered ACL match intent; VLAN 1 preserved.
 HTTP requests including login/retries: 6
 
@@ -25,7 +25,7 @@ GET /api/v1/lab/audit
   "items": [
     {
       "seq": 1,
-      "time": "17:55:57",
+      "time": "18:11:34",
       "method": "PUT",
       "path": "/api/v1/vlans/10",
       "status": 200,
@@ -33,7 +33,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 2,
-      "time": "17:55:58",
+      "time": "18:11:34",
       "method": "PUT",
       "path": "/api/v1/vlans/20",
       "status": 200,
@@ -41,7 +41,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 3,
-      "time": "17:55:59",
+      "time": "18:11:35",
       "method": "PUT",
       "path": "/api/v1/vlans/30",
       "status": 201,
@@ -49,7 +49,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 4,
-      "time": "17:55:59",
+      "time": "18:11:35",
       "method": "PUT",
       "path": "/api/v1/vlans/40",
       "status": 201,
@@ -57,7 +57,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 5,
-      "time": "17:55:59",
+      "time": "18:11:36",
       "method": "PUT",
       "path": "/api/v1/vlans/50",
       "status": 201,
@@ -65,7 +65,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 6,
-      "time": "17:55:59",
+      "time": "18:11:50",
       "method": "PUT",
       "path": "/api/v1/vlans/60",
       "status": 201,
@@ -73,7 +73,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 7,
-      "time": "17:56:01",
+      "time": "18:11:51",
       "method": "DELETE",
       "path": "/api/v1/vlans/99",
       "status": 204,
@@ -81,7 +81,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 8,
-      "time": "17:56:01",
+      "time": "18:11:54",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,
@@ -89,7 +89,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 9,
-      "time": "17:56:01",
+      "time": "18:11:55",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,
@@ -97,7 +97,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 10,
-      "time": "17:56:01",
+      "time": "18:11:55",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,
@@ -105,7 +105,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 11,
-      "time": "17:56:01",
+      "time": "18:11:55",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,
@@ -113,7 +113,7 @@ GET /api/v1/lab/audit
     },
     {
       "seq": 12,
-      "time": "17:56:04",
+      "time": "18:11:56",
       "method": "POST",
       "path": "/api/v1/acl/entries",
       "status": 201,

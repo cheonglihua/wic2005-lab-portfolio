@@ -1,9 +1,9 @@
-Recorded UTC: 2026-12-09T17:55:27.240348+00:00
+Recorded UTC: 2026-12-09T18:11:11.996869+00:00
 Python: 3.12.16
 Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
-Mode: real HTTP; unmodified labapi.py subprocess
+Mode: real HTTP; Docker client -> separate API container via http://api:8000
 Fresh API --id 4903 --token-ttl 600 --rate 5
-Base URL: http://127.0.0.1:42191
+Base URL: http://api:8000
 
 $ python sync.py intent.yaml --dry-run
 VALID: intent.yaml; student suffix 4903.

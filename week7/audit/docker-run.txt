@@ -1,0 +1,128 @@
+Compose now can delegate build to bake for better performances
+Just set COMPOSE_BAKE=true
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [client internal] load build definition from Dockerfile
+#1 transferring dockerfile: 181B 0.0s done
+#1 DONE 0.0s
+
+#2 [client internal] load metadata for docker.io/library/python:3.12
+#2 DONE 0.0s
+
+#3 [client internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [client 1/4] FROM docker.io/library/python:3.12@sha256:9dd21fafb95870b99f9faa703a947d08feeb673048ad556e92ce503d0c086a95
+#4 resolve docker.io/library/python:3.12@sha256:9dd21fafb95870b99f9faa703a947d08feeb673048ad556e92ce503d0c086a95 0.1s done
+#4 DONE 0.1s
+
+#5 [client internal] load build context
+#5 transferring context: 37B done
+#5 DONE 0.0s
+
+#6 [client 2/4] WORKDIR /lab
+#6 CACHED
+
+#7 [client 3/4] COPY requirements.txt /tmp/week7-requirements.txt
+#7 CACHED
+
+#8 [client 4/4] RUN pip install --no-cache-dir -r /tmp/week7-requirements.txt
+#8 CACHED
+
+#9 [client] exporting to image
+#9 exporting layers 0.0s done
+#9 exporting manifest sha256:373132e557cc05f063b22bd90ca4db5956b07293701a27e9ee34535bb07ba4b8 done
+#9 exporting config sha256:8ac1526494140784951241e853262aae4979c59ae449e5c75022f6a9ce8882fc done
+#9 exporting attestation manifest sha256:c1fdb7ee7b95f6ab867b99f2310442cedd32a534ff45e1ad5b20e1d46ac1af56
+#9 exporting attestation manifest sha256:c1fdb7ee7b95f6ab867b99f2310442cedd32a534ff45e1ad5b20e1d46ac1af56 0.1s done
+#9 exporting manifest list sha256:b38319b91e29651bced8fa28afe750ffed3430ddf04efa1b0cc7596d73305adb 0.0s done
+#9 naming to docker.io/library/wic2005-week7-client:latest done
+#9 unpacking to docker.io/library/wic2005-week7-client:latest 0.0s done
+#9 DONE 0.2s
+
+#10 [client] resolving provenance for metadata file
+#10 DONE 0.0s
+ client  Built
+ Container wic2005-week7-api-1  Running
+ Container wic2005-week7-client-1  Recreate
+ Container wic2005-week7-client-1  Recreated
+ Container wic2005-week7-client-1  Starting
+ Container wic2005-week7-client-1  Started
+test_401_refresh_is_bounded_and_does_not_retry_forever (test_sync.SyncTests.test_401_refresh_is_bounded_and_does_not_retry_forever) ... ok
+test_delete_drop_then_not_found_is_success (test_sync.SyncTests.test_delete_drop_then_not_found_is_success) ... ok
+test_dry_run_reads_state_but_never_applies_plan (test_sync.SyncTests.test_dry_run_reads_state_but_never_applies_plan) ... ok
+test_invalid_intent_never_constructs_api (test_sync.SyncTests.test_invalid_intent_never_constructs_api) ... ok
+test_key_and_exact_body_survive_drop_and_token_refresh (test_sync.SyncTests.test_key_and_exact_body_survive_drop_and_token_refresh) ... ok
+test_persistent_503_is_bounded_and_retry_after_is_honored (test_sync.SyncTests.test_persistent_503_is_bounded_and_retry_after_is_honored) ... ok
+test_prunes_extra_vlan_but_preserves_vlan_one (test_sync.SyncTests.test_prunes_extra_vlan_but_preserves_vlan_one) ... ok
+test_rejects_foreign_pagination_origin_before_sending_token (test_sync.SyncTests.test_rejects_foreign_pagination_origin_before_sending_token) ... ok
+test_rejects_invalid_acl_network_and_port_semantics (test_sync.SyncTests.test_rejects_invalid_acl_network_and_port_semantics) ... ok
+test_rejects_reserved_duplicate_and_boolean_vlan_ids (test_sync.SyncTests.test_rejects_reserved_duplicate_and_boolean_vlan_ids) ... ok
+test_reorder_and_duplicate_removal_rebuild_acl_in_intent_order (test_sync.SyncTests.test_reorder_and_duplicate_removal_rebuild_acl_in_intent_order) ... ok
+test_second_run_normalizes_defaults_and_ignores_server_ids (test_sync.SyncTests.test_second_run_normalizes_defaults_and_ignores_server_ids) ... ok
+test_unkeyed_post_is_not_retried_after_ambiguous_failure (test_sync.SyncTests.test_unkeyed_post_is_not_retried_after_ambiguous_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.206s
+
+OK
+PASS: exact VLANs, ordered ACL, VLAN 1 preserved, no duplicate ACLs
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml -f C:\Users\HP\AppData\Local\Temp\wic2005-week7-6aunnnd2\api-override.json up -d --no-deps --force-recreate api
+ Container wic2005-week7-api-1  Recreate
+ Container wic2005-week7-api-1  Recreated
+ Container wic2005-week7-api-1  Starting
+ Container wic2005-week7-api-1  Started
+Ready: client -> http://api:8000/api/v1/ HTTP 200
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml exec -T -e LAB_USERNAME -e LAB_PASSWORD -e LAB_VIEWER_PASSWORD -e LAB_EXTERNAL_API=http://api:8000 client python3 -u record_evidence.py --only lab-basics
+Recording lab Steps 1-5 and OpenAPI against a fresh API...
+PASS: all requested real local HTTP checks completed; evidence saved.
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml -f C:\Users\HP\AppData\Local\Temp\wic2005-week7-6aunnnd2\api-override.json up -d --no-deps --force-recreate api
+ Container wic2005-week7-api-1  Recreate
+ Container wic2005-week7-api-1  Recreated
+ Container wic2005-week7-api-1  Starting
+ Container wic2005-week7-api-1  Started
+Ready: client -> http://api:8000/api/v1/ HTTP 200
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml exec -T -e LAB_USERNAME -e LAB_PASSWORD -e LAB_VIEWER_PASSWORD -e LAB_EXTERNAL_API=http://api:8000 client python3 -u record_evidence.py --only lab-expiry
+Recording inventory expiry against a fresh 5-second-token API...
+PASS: all requested real local HTTP checks completed; evidence saved.
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml -f C:\Users\HP\AppData\Local\Temp\wic2005-week7-6aunnnd2\api-override.json up -d --no-deps --force-recreate api
+ Container wic2005-week7-api-1  Recreate
+ Container wic2005-week7-api-1  Recreated
+ Container wic2005-week7-api-1  Starting
+ Container wic2005-week7-api-1  Started
+Ready: client -> http://api:8000/api/v1/ HTTP 200
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml exec -T -e LAB_USERNAME -e LAB_PASSWORD -e LAB_VIEWER_PASSWORD -e LAB_EXTERNAL_API=http://api:8000 client python3 -u record_evidence.py --only dry-run
+Recording assignment dry run against a fresh API...
+PASS: all requested real local HTTP checks completed; evidence saved.
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml -f C:\Users\HP\AppData\Local\Temp\wic2005-week7-6aunnnd2\api-override.json up -d --no-deps --force-recreate api
+ Container wic2005-week7-api-1  Recreate
+ Container wic2005-week7-api-1  Recreated
+ Container wic2005-week7-api-1  Starting
+ Container wic2005-week7-api-1  Started
+Ready: client -> http://api:8000/api/v1/ HTTP 200
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml exec -T -e LAB_USERNAME -e LAB_PASSWORD -e LAB_VIEWER_PASSWORD -e LAB_EXTERNAL_API=http://api:8000 client python3 -u record_evidence.py --only apply
+Recording assignment apply with real chaos...
+PASS: all requested real local HTTP checks completed; evidence saved.
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml exec -T -e LAB_USERNAME -e LAB_PASSWORD -e LAB_VIEWER_PASSWORD -e LAB_EXTERNAL_API=http://api:8000 client python3 -u record_evidence.py --only second-run
+PASS: all requested real local HTTP checks completed; evidence saved.
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml -f C:\Users\HP\AppData\Local\Temp\wic2005-week7-6aunnnd2\api-override.json up -d --no-deps --force-recreate api
+ Container wic2005-week7-api-1  Recreate
+ Container wic2005-week7-api-1  Recreated
+ Container wic2005-week7-api-1  Starting
+ Container wic2005-week7-api-1  Started
+Ready: client -> http://api:8000/api/v1/ HTTP 200
+$ docker compose -f C:\Users\HP\Documents\Codex\2026-12-10\referenced-chatgpt-conversation-this-is-an-2\work\wic2005-lab-portfolio\week7\compose.yaml exec -T -e LAB_USERNAME -e LAB_PASSWORD -e LAB_VIEWER_PASSWORD -e LAB_EXTERNAL_API=http://api:8000 client python3 -u record_evidence.py --only sync-expiry
+Recording assignment expiry against a fresh 3-second-token API...
+PASS: all requested real local HTTP checks completed; evidence saved.
+PASS: all required evidence recorded through the actual two-container Docker network.
+ Container wic2005-week7-client-1  Stopping
+ Container wic2005-week7-client-1  Stopped
+ Container wic2005-week7-client-1  Removing
+ Container wic2005-week7-client-1  Removed
+ Container wic2005-week7-api-1  Stopping
+ Container wic2005-week7-api-1  Stopped
+ Container wic2005-week7-api-1  Removing
+ Container wic2005-week7-api-1  Removed
+ Network apilab  Removing
+ Network apilab  Removed

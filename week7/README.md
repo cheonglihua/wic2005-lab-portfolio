@@ -25,19 +25,22 @@ specific client safety properties.
 | [`lab7/`](lab7/) | Practice-lab network, status, audit, inventory, expiry and OpenAPI transcripts |
 | [`evidence/`](evidence/) | Assignment dry-run, apply, second-run, expiry and cross-container checks |
 | [`record_evidence.py`](record_evidence.py) | Reproduce the practice and assignment HTTP experiments with assertions |
+| [`record_docker.py`](record_docker.py) | Restart the separate API service and record every required phase through the client container |
 | [`check_network.py`](check_network.py) | Additional check from the client container to the API container |
 | [`test_sync.py`](test_sync.py) | Focused regression tests for validation, planning and retry safety |
+| [`audit/`](audit/) | Final rubric audit, complete Docker rerun and independent live client checks |
 | [`Dockerfile`](Dockerfile), [`compose.yaml`](compose.yaml), [`requirements.txt`](requirements.txt) | Reproducible Python client and separate API service |
 
 The run was recorded on **10 December 2026, Malaysia time**; transcript
 timestamps use UTC and therefore begin on 9 December. The Docker client and
-API used Python 3.12.16 on Linux under WSL2. The four required assignment
-transcripts use a fresh, unmodified API subprocess on an unused loopback
-port inside the client container. Apply and second run intentionally share
-one process and state. [`evidence/network-sync.txt`](evidence/network-sync.txt)
-adds a real client-to-API-container run through Docker DNS, with chaos on.
-These are two recorded execution arrangements; the loopback transcripts do
-not demonstrate inter-container networking by themselves.
+API used Python 3.12.16 on Linux under WSL2. All required practice-lab and
+assignment transcripts now use the client container talking to the separate
+API service at `http://api:8000` through Docker DNS. The API service is
+recreated fresh for each independent experiment, with the required token
+TTL and rate. Apply and second run intentionally share one process and state.
+[`evidence/network-sync.txt`](evidence/network-sync.txt) provides an additional
+cross-container check. The optional native recorder mode uses loopback
+subprocesses for convenience; the submitted primary transcripts use Docker.
 
 ## Intent and measured result
 
@@ -71,7 +74,7 @@ configuration; it does not forward packets or demonstrate traffic enforcement.
 | Required check | Recorded result |
 | --- | --- |
 | [`dry-run.txt`](evidence/dry-run.txt) | 12 planned changes; 3 HTTP requests; audit has **0 writes** |
-| [`apply.txt`](evidence/apply.txt) | Response-loss probability 0.3 and 503 probability 0.2; 24 HTTP requests; exact desired state and **12 writes**, without duplicate ACL entries |
+| [`apply.txt`](evidence/apply.txt) | Response-loss probability 0.3 and 503 probability 0.2; 30 HTTP requests; exact desired state and **12 writes**, without duplicate ACL entries |
 | [`second-run.txt`](evidence/second-run.txt) | Same state, chaos still on; empty plan; 6 HTTP requests; complete audit unchanged at **12 writes** |
 | [`expiry.txt`](evidence/expiry.txt) | Fresh API with token TTL 3 seconds and rate 2; actual 401s, reauthentication, convergence; 28 HTTP requests and **12 writes** |
 | [`network-sync.txt`](evidence/network-sync.txt) | Separate Docker API service: dry run writes 0, apply writes 12, second run writes 0; exact state and no duplicate ACL entries |
@@ -84,7 +87,8 @@ of extra writes, rather than a fixed retry count.
 
 ## Reproduce
 
-Use the public demonstration accounts defined in the supplied `labapi.py`.
+Install Python 3 on the host and start Docker Desktop. Use the public
+demonstration accounts defined in the supplied `labapi.py`.
 Set `LAB_USERNAME`, `LAB_PASSWORD` and `LAB_VIEWER_PASSWORD` in the current
 shell. Do not put their values into an intent file or commit a credential file.
 For example, PowerShell can prompt without echoing the passwords:
@@ -101,14 +105,15 @@ From the repository root, the equivalent individual Docker steps are:
 ```powershell
 docker compose -f week7/compose.yaml up -d --build
 docker network inspect apilab
-docker compose -f week7/compose.yaml exec -T -e LAB_USERNAME -e LAB_PASSWORD -e LAB_VIEWER_PASSWORD client python3 record_evidence.py
+python week7/record_docker.py
 docker compose -f week7/compose.yaml exec -T -e LAB_USERNAME -e LAB_PASSWORD client python3 check_network.py
 docker compose -f week7/compose.yaml exec -T client python3 -m unittest -v test_sync
 docker compose -f week7/compose.yaml down
 ```
 
-The evidence recorder starts fresh disposable API processes for the separate
-experiments. `check_network.py` resets the Compose API's in-memory state.
+The Docker recorder recreates the API container between independent
+experiments and executes the HTTP recorder inside the client container.
+`check_network.py` resets the Compose API's in-memory state.
 Run them against this lab environment. `compose.yaml` does not publish the
 API port onto the host.
 
@@ -131,8 +136,8 @@ python3 sync.py intent.yaml --dry-run
 python3 sync.py intent.yaml
 ```
 
-`LAB_API_URL` defaults to `http://api:8000`. The recorder sets it to each
-temporary API's actual loopback address. An invalid intent exits before
+`LAB_API_URL` defaults to `http://api:8000`. The optional native recorder
+sets it to each temporary API's loopback address. An invalid intent exits before
 authentication or any HTTP request. An unrecoverable HTTP error or exhausted
 retry budget exits with an error; a partially applied plan is not described
 as successful.
@@ -181,8 +186,9 @@ unkeyed append must not simply be resent.
 The server applies an ACL POST before deliberately dropping its response.
 `retry_naive.py` treats that lost response as a reason to append again, and
 the API allocates a different entry ID. In
-[`lab7/audit-step4.txt`](lab7/audit-step4.txt), each of two naive invocations
-created three entries: six applied changes for two intended additions.
+[`lab7/audit-step4.txt`](lab7/audit-step4.txt), the first naive invocation
+created two entries and the second created one: three applied changes for
+two intended additions.
 
 `retry_safe.py` chooses a UUID once before the first attempt and freezes the
 JSON bytes. Every retry sends that same `Idempotency-Key` and body. The API
@@ -202,9 +208,9 @@ the keyed pair created only one.
 ### 4. How many inventory requests were needed, and why more than pages?
 
 At `limit=10`, 203 devices require 21 data pages. In
-[`lab7/inventory.txt`](lab7/inventory.txt), `inventory.py` sent **27 HTTP
-requests**: 21 successful data requests, one login, three 503 retries and
-two 429 retries. It followed each opaque `next` URL and checked the first
+[`lab7/inventory.txt`](lab7/inventory.txt), `inventory.py` sent **29 HTTP
+requests**: 21 successful data requests, one login, six 503 retries and
+one 429 retry. It followed each opaque `next` URL and checked the first
 response's `X-Total-Count` against the final count. The output contains 203
 unique names on the correct address block: KL HQ 51, PJ DC 51, Penang 51
 and Johor 50.
@@ -225,8 +231,9 @@ Reusing an idempotency key with a different body returns **422**.
 The useful additional feature is `site`: for example,
 `/api/v1/devices?site=kl-hq&limit=50` filters to KL HQ. Its recorded first
 page contains 50 devices, while `X-Total-Count` is 51 and `next` carries the
-same site filter. Listing the whole site therefore still needs pagination;
-increasing the limit does not make that 51st device disappear.
+same site filter. The recorded curl exercise follows that link, fetches the
+remaining device and verifies all 51 unique KL-HQ devices. Increasing the
+limit does not make that 51st device disappear.
 
 ## Assignment E4 answers
 
@@ -329,6 +336,12 @@ network access, dry-run behavior, ACL ordering and duplicate removal,
 stable keys through lost responses and 401s, DELETE replay, retry bounds
 and rejection of foreign pagination origins. Unit tests are supplementary
 and are not substituted for the real server transcripts.
+
+The [final audit](audit/README.md) adds an independent real-server review of
+drift repair, ACL order and duplicate removal, retained idempotency caches,
+read-only access and two additional random chaos trials. Six supplementary
+inventory and safe-retry branch tests also pass. The exact executed
+assertions and outputs are preserved with that review.
 
 The recorded checks do not prove packet enforcement, concurrent-writer
 safety or completion of a Spectrum submission. This folder was completed

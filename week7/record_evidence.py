@@ -4,9 +4,9 @@
 Set LAB_USERNAME, LAB_PASSWORD and LAB_VIEWER_PASSWORD in the environment, then:
     python record_evidence.py
 
-The API is started as an unmodified subprocess on an unused loopback port. This
-tests the HTTP lab on hosts without Docker too; it does not claim to demonstrate
-Docker's two-container network. Use the README's separate Docker commands for that.
+By default the API runs as an unmodified subprocess on an unused loopback port.
+record_docker.py instead orchestrates fresh Docker API services and sets
+LAB_EXTERNAL_API so every phase crosses the client-to-api container network.
 Chaos uses the server's real random behaviour, without seeding or fake responses.
 """
 import argparse
@@ -16,6 +16,7 @@ import json
 import os
 import platform
 import re
+import shlex
 import shutil
 import socket
 import subprocess
@@ -26,6 +27,7 @@ from collections import Counter
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import requests
 import yaml
@@ -49,8 +51,10 @@ class Record:
         self.path = HERE / name
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text("", encoding="utf-8")
+        mode = ("real HTTP; Docker client -> separate API container via " + os.environ["LAB_EXTERNAL_API"]
+                if os.environ.get("LAB_EXTERNAL_API") else "real HTTP; unmodified labapi.py subprocess")
         self.add(f"Recorded UTC: {RUN_AT}\nPython: {platform.python_version()}\n"
-                 f"Platform: {platform.platform()}\nMode: real HTTP; unmodified labapi.py subprocess\n{note}")
+                 f"Platform: {platform.platform()}\nMode: {mode}\n{note}")
 
     def add(self, text):
         separate = self.path.stat().st_size > 0
@@ -62,6 +66,10 @@ class Record:
 
 @contextmanager
 def server(student, ttl=600, rate=5):
+    external = os.environ.get("LAB_EXTERNAL_API")
+    if external:
+        yield external.rstrip("/")
+        return
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -114,12 +122,46 @@ def call(base, method, path, token=None, body=None, data=None, key=None):
                             data=data, timeout=5)
 
 
-def show_response(record, method, path, response, body=None, key=None):
-    command = f"{method} $LAB_API_URL{path}"
-    if body is not None:
-        command += "\nBody: " + (body if isinstance(body, str) else json.dumps(body, sort_keys=True))
+def curl_call(base, method, path, token=None, body=None, data=None, key=None):
+    """Run actual curl; send secrets through stdin, never command-line arguments."""
+    curl = shutil.which("curl")
+    if not curl:
+        raise RuntimeError("The practice-lab HTTP exercises require curl on PATH")
+    config = ["url = " + json.dumps(base + path), "request = " + json.dumps(method),
+              'header = "Connection: close"']
+    if token:
+        config.append("header = " + json.dumps("Authorization: Bearer " + token))
     if key:
-        command += "\nIdempotency-Key: " + key
+        config.append("header = " + json.dumps("Idempotency-Key: " + key))
+    if body is not None or data is not None:
+        config.append('header = "Content-Type: application/json"')
+        config.append("data = " + json.dumps(data if data is not None else json.dumps(body, sort_keys=True)))
+    result = subprocess.run([curl, "--silent", "--show-error", "--include", "--http1.1", "--config", "-"],
+                            input=("\n".join(config) + "\n").encode("utf-8"),
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
+    if result.returncode:
+        raise RuntimeError("curl failed: " + redact(result.stderr.decode("utf-8", errors="replace")))
+    header_block, content = result.stdout.split(b"\r\n\r\n", 1)
+    lines = header_block.decode("iso-8859-1").split("\r\n")
+    status = lines[0].split(" ", 2)
+    response = requests.Response()
+    response.status_code, response.reason = int(status[1]), status[2]
+    response._content, response.encoding = content, "utf-8"
+    for line in lines[1:]:
+        name, value = line.split(":", 1)
+        response.headers[name] = value.strip()
+    return response
+
+
+def show_response(record, method, path, response, body=None, key=None, auth="LAB_API_TOKEN"):
+    command = f'$ curl -i -X {method} "$LAB_API_URL{path}"'
+    if auth:
+        command += f' -H "Authorization: Bearer ${auth}"'
+    if body is not None:
+        payload = body if isinstance(body, str) else json.dumps(body, sort_keys=True)
+        command += " -H 'Content-Type: application/json' --data-raw " + shlex.quote(payload)
+    if key:
+        command += " -H " + shlex.quote("Idempotency-Key: " + key)
     lines = [command, f"HTTP/1.1 {response.status_code} {response.reason}"]
     for header in ("Content-Type", "WWW-Authenticate", "Allow", "Retry-After",
                    "Location", "Idempotent-Replayed", "X-Total-Count"):
@@ -228,15 +270,17 @@ def check_inventory(record, result, student):
                f"devices.json SHA256: {hashlib.sha256(raw).hexdigest()}")
 
 
-def lab_evidence(student):
+def lab_basics(student):
     print("Recording lab Steps 1-5 and OpenAPI against a fresh API...", flush=True)
     with server(student) as base:
         status = Record("lab7/status.txt", f"Fresh API --id {student} --token-ttl 600 --rate 5\nBase URL: {base}")
-        response = call(base, "GET", "/api/v1/vlans")
+        response = curl_call(base, "GET", "/api/v1/vlans")
         assert response.status_code == 401
-        show_response(status, "GET", "/api/v1/vlans", response)
+        show_response(status, "GET", "/api/v1/vlans", response, auth=None)
         token, viewer = login(base), login(base, viewer=True)
-        response = call(base, "GET", "/api/v1/vlans", token=token)
+        status.add("Login tokens were acquired using the environment credentials and kept in memory.\n"
+                   "The displayed LAB_API_TOKEN and LAB_VIEWER_TOKEN are redacted shell-variable names.")
+        response = curl_call(base, "GET", "/api/v1/vlans", token=token)
         assert response.status_code == 200
         show_response(status, "GET", "/api/v1/vlans", response)
         cases = [("GET", "/api/v1/vlans/77", None, None, token, 404),
@@ -247,12 +291,16 @@ def lab_evidence(student):
                  ("PUT", "/api/v1/vlans/30", {"name": "guests"}, None, viewer, 403)]
         for method, path, body, data, auth, expected in cases:
             time.sleep(0.25)
-            response = call(base, method, path, token=auth, body=body, data=data)
-            show_response(status, method, path, response, body if data is None else data)
+            response = curl_call(base, method, path, token=auth, body=body, data=data)
+            show_response(status, method, path, response, body if data is None else data,
+                          auth="LAB_VIEWER_TOKEN" if expected == 403 else "LAB_API_TOKEN")
             assert response.status_code == expected
         time.sleep(1)
-        burst = [call(base, "GET", "/api/v1/vlans", token=token).status_code for _ in range(10)]
-        status.add("Ten consecutive GET /api/v1/vlans requests:\n" + " ".join(map(str, burst)))
+        burst = [curl_call(base, "GET", "/api/v1/vlans", token=token).status_code for _ in range(10)]
+        status.add('Ten consecutive actual curl GET /api/v1/vlans requests:\n'
+                   '$ for i in $(seq 10); do curl -s -o /dev/null -w "%{http_code} " '
+                   '"$LAB_API_URL/api/v1/vlans" -H "Authorization: Bearer $LAB_API_TOKEN"; done\n'
+                   + " ".join(map(str, burst)))
         assert 429 in burst, "Rate-limit experiment did not reach 429"
         status.add("PASS: observed 401, 200, 404, 405, 400, 422, 409, 403, and 429.")
 
@@ -268,7 +316,7 @@ def lab_evidence(student):
         for method, path, body, key, expected in operations:
             for expected_code in expected:
                 time.sleep(0.25)
-                response = call(base, method, path, token=token, body=body, key=key)
+                response = curl_call(base, method, path, token=token, body=body, key=key)
                 show_response(step3, method, path, response, body, key)
                 assert response.status_code == expected_code
         assert response.headers.get("Idempotent-Replayed") == "true"
@@ -326,23 +374,28 @@ def lab_evidence(student):
                  f"Idempotency-Key: {idem}\nDocumented sites: {', '.join(sites)}")
         assert maximum == 50 and methods == ["DELETE", "GET"]
         token = login(base)
-        path = "/api/v1/devices?site=kl-hq&limit=50"
-        response = call(base, "GET", path, token=token)
-        show_response(docs, "GET", path, response)
-        response.raise_for_status()
-        assert all(d["site"] == "kl-hq" for d in response.json()["items"])
-        curl = shutil.which("curl")
-        if curl:
-            config = f'url = "{base}{path}"\nheader = "Authorization: Bearer {token}"\n'
-            result = subprocess.run([curl, "--silent", "--show-error", "--include", "--config", "-"],
-                                    input=config, text=True, encoding="utf-8", errors="replace",
-                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=15)
-            docs.add('$ curl -i "$LAB_API_URL' + path + '" -H "Authorization: Bearer $LAB_API_TOKEN"\n'
-                     + result.stdout + f"\nExit code: {result.returncode}")
-            assert result.returncode == 0 and "200 OK" in result.stdout
-        else:
-            docs.add("curl is unavailable in this environment; the recorded site-filtered HTTP request used requests.")
+        path, all_site, total = "/api/v1/devices?site=kl-hq&limit=50", [], None
+        while path is not None:
+            response = curl_call(base, "GET", path, token=token)
+            show_response(docs, "GET", path, response)
+            response.raise_for_status()
+            if total is None:
+                total = int(response.headers["X-Total-Count"])
+            page = response.json()
+            all_site.extend(page["items"])
+            next_url = page["next"]
+            if next_url is None:
+                path = None
+            else:
+                parsed = urlsplit(next_url)
+                assert (parsed.scheme, parsed.netloc) == (urlsplit(base).scheme, urlsplit(base).netloc)
+                path = parsed.path + ("?" + parsed.query if parsed.query else "")
+        assert all(d["site"] == "kl-hq" for d in all_site)
+        assert len(all_site) == total == len({d["name"] for d in all_site})
+        docs.add(f"PASS: actual curl followed both site-filtered pages and listed all {total} unique KL-HQ devices.")
 
+
+def lab_expiry(student):
     print("Recording inventory expiry against a fresh 5-second-token API...", flush=True)
     with server(student, ttl=5, rate=2) as base:
         expiry = Record("lab7/expiry.txt", f"Fresh API --id {student} --token-ttl 5 --rate 2\nBase URL: {base}")
@@ -352,7 +405,7 @@ def lab_evidence(student):
         expiry.add("PASS: actual HTTP 401 observed, client logged in again and fetched every device.")
 
 
-def assignment_evidence(student, intent):
+def dry_run_evidence(student):
     print("Recording assignment dry run against a fresh API...", flush=True)
     with server(student) as base:
         record = Record("evidence/dry-run.txt", f"Fresh API --id {student} --token-ttl 600 --rate 5\nBase URL: {base}")
@@ -360,7 +413,25 @@ def assignment_evidence(student, intent):
         assert audit(base, record)["writes"] == 0
         record.add("PASS: dry run applied zero writes.")
 
-    print("Recording assignment apply and second run with real chaos...", flush=True)
+
+
+def second_at(base, intent, first):
+    second = Record("evidence/second-run.txt", "Same API process and state as apply.txt; chaos remains enabled.")
+    chaos = control(base, "GET", "chaos")
+    assert chaos == {"lose_responses": 0.3, "errors_503": 0.2}
+    second.add("GET /api/v1/lab/chaos\n" + json.dumps(chaos))
+    second.add(f"Audit writes before second run: {first['writes']}")
+    assert first["writes"] > 0, "Second-run phase needs the completed apply phase's API state"
+    result = cli(second, base, ["sync.py", "intent.yaml"])
+    assert "PLAN: 0 change(s)" in result.stdout
+    after = audit(base, second)
+    assert after == first, "Second run sent writes or changed the audit"
+    assert_state(base, intent, second)
+    second.add("PASS: second run left the complete audit unchanged; no new writes.")
+
+
+def apply_evidence(student, intent, include_second=False):
+    print("Recording assignment apply with real chaos...", flush=True)
     with server(student) as base:
         record = Record("evidence/apply.txt", f"Fresh API --id {student} --token-ttl 600 --rate 5\nBase URL: {base}")
         faults = {"lose_responses": 0.3, "errors_503": 0.2}
@@ -371,15 +442,11 @@ def assignment_evidence(student, intent):
         assert first["writes"] > 0
         assert_state(base, intent, record)
 
-        second = Record("evidence/second-run.txt", "Same API process and state as apply.txt; chaos remains enabled.")
-        second.add("GET /api/v1/lab/chaos\n" + json.dumps(control(base, "GET", "chaos")))
-        second.add(f"Audit writes before second run: {first['writes']}")
-        cli(second, base, ["sync.py", "intent.yaml"])
-        after = audit(base, second)
-        assert after == first, "Second run sent writes or changed the audit"
-        assert_state(base, intent, second)
-        second.add("PASS: second run left the complete audit unchanged; no new writes.")
+        if include_second:
+            second_at(base, intent, first)
 
+
+def sync_expiry(student, intent):
     print("Recording assignment expiry against a fresh 3-second-token API...", flush=True)
     with server(student, ttl=3, rate=2) as base:
         record = Record("evidence/expiry.txt", f"Fresh API --id {student} --token-ttl 3 --rate 2\nBase URL: {base}")
@@ -392,10 +459,11 @@ def assignment_evidence(student, intent):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", choices=("all", "lab", "assignment"), default="all")
+    parser.add_argument("--only", choices=("all", "lab", "assignment", "lab-basics", "lab-expiry",
+                                           "dry-run", "apply", "second-run", "sync-expiry"), default="all")
     args = parser.parse_args()
     needed = ["LAB_USERNAME", "LAB_PASSWORD"]
-    if args.only in ("all", "lab"):
+    if args.only in ("all", "lab", "lab-basics"):
         needed.append("LAB_VIEWER_PASSWORD")
     for name in needed:
         if not os.environ.get(name):
@@ -404,10 +472,23 @@ def main():
     student = str(intent["student_id_last4"])
     if not re.fullmatch(r"[0-9]{4}", student):
         parser.error("intent.yaml needs a quoted four-digit student_id_last4")
-    if args.only in ("all", "lab"):
-        lab_evidence(student)
-    if args.only in ("all", "assignment"):
-        assignment_evidence(student, intent)
+    if os.environ.get("LAB_EXTERNAL_API") and args.only in ("all", "lab", "assignment"):
+        parser.error("Use record_docker.py to restart the external API between individual phases")
+    if args.only == "second-run" and not os.environ.get("LAB_EXTERNAL_API"):
+        parser.error("second-run alone needs LAB_EXTERNAL_API retaining the completed apply phase")
+    if args.only in ("all", "lab", "lab-basics"):
+        lab_basics(student)
+    if args.only in ("all", "lab", "lab-expiry"):
+        lab_expiry(student)
+    if args.only in ("all", "assignment", "dry-run"):
+        dry_run_evidence(student)
+    if args.only in ("all", "assignment", "apply"):
+        apply_evidence(student, intent, include_second=args.only != "apply")
+    if args.only == "second-run":
+        with server(student) as base:
+            second_at(base, intent, control(base, "GET", "audit"))
+    if args.only in ("all", "assignment", "sync-expiry"):
+        sync_expiry(student, intent)
     print("PASS: all requested real local HTTP checks completed; evidence saved.", flush=True)
 
 
