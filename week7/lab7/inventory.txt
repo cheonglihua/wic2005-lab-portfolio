@@ -1,0 +1,25 @@
+Recorded UTC: 2026-12-09T17:55:27.240348+00:00
+Python: 3.12.16
+Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
+Mode: real HTTP; unmodified labapi.py subprocess
+Step 5: --rate 5; errors_503=0.2; limit=10; actual random transient responses.
+
+$ python inventory.py
+logged in as netops
+GET attempt 1: HTTP 503; waiting 1.05s
+GET attempt 1: HTTP 429; waiting 1.00s
+GET attempt 1: HTTP 503; waiting 1.06s
+GET attempt 1: HTTP 429; waiting 1.00s
+GET attempt 1: HTTP 503; waiting 1.15s
+203 devices read (the API says 203), in 27 requests; saved devices.json
+  johor: 50
+  kl-hq: 51
+  penang: 51
+  pj-dc: 51
+
+Exit code: 0
+
+PASS: 203 unique devices in own address block; 21 data pages.
+Site counts: {"johor": 50, "kl-hq": 51, "penang": 51, "pj-dc": 51}
+devices.json SHA256: d9145768899a98118eb25a4df14d802d177f429098ebdd128c8b9748f5813434
+

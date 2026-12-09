@@ -1,0 +1,36 @@
+Recorded UTC: 2026-12-09T17:55:27.240348+00:00
+Python: 3.12.16
+Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
+Mode: real HTTP; unmodified labapi.py subprocess
+Fresh API --id 4903 --token-ttl 600 --rate 5
+Base URL: http://127.0.0.1:42191
+
+$ python sync.py intent.yaml --dry-run
+VALID: intent.yaml; student suffix 4903.
+Logged in as netops
+PLAN: 12 change(s)
+  PUT /api/v1/vlans/10 {"id": 10, "name": "staff"}
+  PUT /api/v1/vlans/20 {"id": 20, "name": "applications"}
+  PUT /api/v1/vlans/30 {"id": 30, "name": "guests"}
+  PUT /api/v1/vlans/40 {"id": 40, "name": "management"}
+  PUT /api/v1/vlans/50 {"id": 50, "name": "iot_sensors"}
+  PUT /api/v1/vlans/60 {"id": 60, "name": "shared-services"}
+  DELETE /api/v1/vlans/99
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-no-admin-ssh", "dst": "10.3.40.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "staff-app-https", "dst": "10.3.20.10/32", "port": 443, "protocol": "tcp", "src": "10.3.10.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "sensors-internal-dns", "dst": "10.3.60.53/32", "port": 53, "protocol": "udp", "src": "10.3.50.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "management-app-ping", "dst": "10.3.20.10/32", "port": null, "protocol": "icmp", "src": "10.3.40.0/24"}
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-no-campus", "dst": "10.3.0.0/16", "port": null, "protocol": "any", "src": "10.3.30.0/24"}
+DRY RUN: no configuration writes sent.
+HTTP requests including login/retries: 3
+
+Exit code: 0
+
+GET /api/v1/lab/audit
+{
+  "writes": 0,
+  "items": []
+}
+
+PASS: dry run applied zero writes.
+

@@ -1,0 +1,147 @@
+Recorded UTC: 2026-12-09T17:55:27.240348+00:00
+Python: 3.12.16
+Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
+Mode: real HTTP; unmodified labapi.py subprocess
+Step 3: repeated PUT, DELETE, unkeyed POST and keyed POST.
+
+PUT $LAB_API_URL/api/v1/vlans/30
+Body: {"name": "guests"}
+HTTP/1.1 201 Created
+Content-Type: application/json
+Location: /api/v1/vlans/30
+{
+  "id": 30,
+  "name": "guests"
+}
+
+PUT $LAB_API_URL/api/v1/vlans/30
+Body: {"name": "guests"}
+HTTP/1.1 200 OK
+Content-Type: application/json
+{
+  "id": 30,
+  "name": "guests"
+}
+
+DELETE $LAB_API_URL/api/v1/vlans/99
+HTTP/1.1 204 No Content
+
+DELETE $LAB_API_URL/api/v1/vlans/99
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+{
+  "error": "VLAN 99 not found"
+}
+
+POST $LAB_API_URL/api/v1/acl/entries
+Body: {"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+HTTP/1.1 201 Created
+Content-Type: application/json
+Location: /api/v1/acl/entries/1
+{
+  "id": 1,
+  "action": "deny",
+  "src": "10.3.30.0/24",
+  "dst": "10.3.20.0/24",
+  "protocol": "tcp",
+  "port": 22,
+  "description": "guests-no-ssh"
+}
+
+POST $LAB_API_URL/api/v1/acl/entries
+Body: {"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+HTTP/1.1 201 Created
+Content-Type: application/json
+Location: /api/v1/acl/entries/2
+{
+  "id": 2,
+  "action": "deny",
+  "src": "10.3.30.0/24",
+  "dst": "10.3.20.0/24",
+  "protocol": "tcp",
+  "port": 22,
+  "description": "guests-no-ssh"
+}
+
+POST $LAB_API_URL/api/v1/acl/entries
+Body: {"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+Idempotency-Key: guests-no-ssh-1
+HTTP/1.1 201 Created
+Content-Type: application/json
+Location: /api/v1/acl/entries/3
+{
+  "id": 3,
+  "action": "deny",
+  "src": "10.3.30.0/24",
+  "dst": "10.3.20.0/24",
+  "protocol": "tcp",
+  "port": 22,
+  "description": "guests-no-ssh"
+}
+
+POST $LAB_API_URL/api/v1/acl/entries
+Body: {"action": "deny", "description": "guests-no-ssh", "dst": "10.3.20.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+Idempotency-Key: guests-no-ssh-1
+HTTP/1.1 201 Created
+Content-Type: application/json
+Location: /api/v1/acl/entries/3
+Idempotent-Replayed: true
+{
+  "id": 3,
+  "action": "deny",
+  "src": "10.3.30.0/24",
+  "dst": "10.3.20.0/24",
+  "protocol": "tcp",
+  "port": 22,
+  "description": "guests-no-ssh"
+}
+
+GET /api/v1/lab/audit
+{
+  "writes": 5,
+  "items": [
+    {
+      "seq": 1,
+      "time": "17:55:30",
+      "method": "PUT",
+      "path": "/api/v1/vlans/30",
+      "status": 201,
+      "change": "created VLAN 30 guests"
+    },
+    {
+      "seq": 2,
+      "time": "17:55:30",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 3,
+      "time": "17:55:31",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.3.30.0/24 \u2192 10.3.20.0/24 tcp/22"
+    },
+    {
+      "seq": 4,
+      "time": "17:55:31",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: deny 10.3.30.0/24 \u2192 10.3.20.0/24 tcp/22"
+    },
+    {
+      "seq": 5,
+      "time": "17:55:31",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: deny 10.3.30.0/24 \u2192 10.3.20.0/24 tcp/22"
+    }
+  ]
+}
+
+PASS: one VLAN create, one delete, two unkeyed ACL appends, one keyed ACL append; replay did not write.
+

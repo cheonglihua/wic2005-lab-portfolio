@@ -1,0 +1,18 @@
+test_401_refresh_is_bounded_and_does_not_retry_forever (test_sync.SyncTests.test_401_refresh_is_bounded_and_does_not_retry_forever) ... ok
+test_delete_drop_then_not_found_is_success (test_sync.SyncTests.test_delete_drop_then_not_found_is_success) ... ok
+test_dry_run_reads_state_but_never_applies_plan (test_sync.SyncTests.test_dry_run_reads_state_but_never_applies_plan) ... ok
+test_invalid_intent_never_constructs_api (test_sync.SyncTests.test_invalid_intent_never_constructs_api) ... ok
+test_key_and_exact_body_survive_drop_and_token_refresh (test_sync.SyncTests.test_key_and_exact_body_survive_drop_and_token_refresh) ... ok
+test_persistent_503_is_bounded_and_retry_after_is_honored (test_sync.SyncTests.test_persistent_503_is_bounded_and_retry_after_is_honored) ... ok
+test_prunes_extra_vlan_but_preserves_vlan_one (test_sync.SyncTests.test_prunes_extra_vlan_but_preserves_vlan_one) ... ok
+test_rejects_foreign_pagination_origin_before_sending_token (test_sync.SyncTests.test_rejects_foreign_pagination_origin_before_sending_token) ... ok
+test_rejects_invalid_acl_network_and_port_semantics (test_sync.SyncTests.test_rejects_invalid_acl_network_and_port_semantics) ... ok
+test_rejects_reserved_duplicate_and_boolean_vlan_ids (test_sync.SyncTests.test_rejects_reserved_duplicate_and_boolean_vlan_ids) ... ok
+test_reorder_and_duplicate_removal_rebuild_acl_in_intent_order (test_sync.SyncTests.test_reorder_and_duplicate_removal_rebuild_acl_in_intent_order) ... ok
+test_second_run_normalizes_defaults_and_ignores_server_ids (test_sync.SyncTests.test_second_run_normalizes_defaults_and_ignores_server_ids) ... ok
+test_unkeyed_post_is_not_retried_after_ambiguous_failure (test_sync.SyncTests.test_unkeyed_post_is_not_retried_after_ambiguous_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.078s
+
+OK

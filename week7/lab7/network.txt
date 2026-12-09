@@ -1,0 +1,65 @@
+[
+    {
+        "Name": "apilab",
+        "Id": "a73787ca1caca67be2a207a093899838a4d71d46624c304c60b9f1e2e78ca10c",
+        "Created": "2026-12-09T17:53:01.361012773Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.19.0.0/16",
+                    "Gateway": "172.19.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "80d9b950de1212067e03f813df2f7d42e51d9f96e9ea29839c6328673a811bdc": {
+                "Name": "wic2005-week7-client-1",
+                "EndpointID": "e9a2864582bf5a3a1c03f6531453edd9a3cf854a52708d6b387fbfb2db2fb4ef",
+                "MacAddress": "a6:05:84:58:b5:e2",
+                "IPv4Address": "172.19.0.3/16",
+                "IPv6Address": ""
+            },
+            "e00496efc5b91351a30215a49b712a43aa615946c253b9cd50ddeee64b150d8c": {
+                "Name": "wic2005-week7-api-1",
+                "EndpointID": "1f23abb8164c23c05fadf53fdd573ae25440c98f62e83aa0db093dbcc89ea829",
+                "MacAddress": "72:fa:09:08:3e:06",
+                "IPv4Address": "172.19.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "099a1b10762bc04d5508c362cdbc1ab440d55eb4d22a678dd09aa7afa1c5e37c",
+            "com.docker.compose.network": "apilab",
+            "com.docker.compose.project": "wic2005-week7",
+            "com.docker.compose.version": "2.33.1"
+        }
+    }
+]
+172.19.0.2      api
+GET http://api:8000/api/v1/ => 200
+{
+  "name": "WIC2005 lab API",
+  "version": "v1",
+  "docs": "/openapi.json",
+  "resources": [
+    "/api/v1/vlans",
+    "/api/v1/acl/entries",
+    "/api/v1/devices"
+  ],
+  "login": "POST /api/v1/auth/token"
+}
+

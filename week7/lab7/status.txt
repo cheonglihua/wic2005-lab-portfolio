@@ -1,0 +1,93 @@
+Recorded UTC: 2026-12-09T17:55:27.240348+00:00
+Python: 3.12.16
+Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
+Mode: real HTTP; unmodified labapi.py subprocess
+Fresh API --id 4903 --token-ttl 600 --rate 5
+Base URL: http://127.0.0.1:60107
+
+GET $LAB_API_URL/api/v1/vlans
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+WWW-Authenticate: Bearer realm="labapi"
+{
+  "error": "authentication required: log in at POST /api/v1/auth/token, then send 'Authorization: Bearer <token>'"
+}
+
+GET $LAB_API_URL/api/v1/vlans
+HTTP/1.1 200 OK
+Content-Type: application/json
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "default"
+    },
+    {
+      "id": 10,
+      "name": "users"
+    },
+    {
+      "id": 20,
+      "name": "servers"
+    },
+    {
+      "id": 99,
+      "name": "old-guest"
+    }
+  ],
+  "next": null
+}
+
+GET $LAB_API_URL/api/v1/vlans/77
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+{
+  "error": "VLAN 77 not found"
+}
+
+POST $LAB_API_URL/api/v1/vlans/10
+Body: {}
+HTTP/1.1 405 Method Not Allowed
+Content-Type: application/json
+Allow: GET, PUT, PATCH, DELETE
+{
+  "error": "POST is not allowed on a single VLAN"
+}
+
+POST $LAB_API_URL/api/v1/vlans
+Body: {"id":30,"name":guest}
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+{
+  "error": "the request body is not valid JSON"
+}
+
+PUT $LAB_API_URL/api/v1/vlans/5000
+Body: {"name": "invalid"}
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json
+{
+  "error": "id must be a VLAN number from 1 to 4094"
+}
+
+POST $LAB_API_URL/api/v1/vlans
+Body: {"id": 10, "name": "users"}
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+{
+  "error": "VLAN 10 already exists: use PUT to replace it"
+}
+
+PUT $LAB_API_URL/api/v1/vlans/30
+Body: {"name": "guests"}
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+{
+  "error": "viewer has a read-only token"
+}
+
+Ten consecutive GET /api/v1/vlans requests:
+200 200 200 200 200 429 429 429 429 429
+
+PASS: observed 401, 200, 404, 405, 400, 422, 409, 403, and 429.
+

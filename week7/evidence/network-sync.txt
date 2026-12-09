@@ -1,0 +1,172 @@
+Client container -> http://api:8000; real HTTP, unmodified labapi.py
+$ python3 sync.py intent.yaml --dry-run
+VALID: intent.yaml; student suffix 4903.
+Logged in as netops
+PLAN: 12 change(s)
+  PUT /api/v1/vlans/10 {"id": 10, "name": "staff"}
+  PUT /api/v1/vlans/20 {"id": 20, "name": "applications"}
+  PUT /api/v1/vlans/30 {"id": 30, "name": "guests"}
+  PUT /api/v1/vlans/40 {"id": 40, "name": "management"}
+  PUT /api/v1/vlans/50 {"id": 50, "name": "iot_sensors"}
+  PUT /api/v1/vlans/60 {"id": 60, "name": "shared-services"}
+  DELETE /api/v1/vlans/99
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-no-admin-ssh", "dst": "10.3.40.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "staff-app-https", "dst": "10.3.20.10/32", "port": 443, "protocol": "tcp", "src": "10.3.10.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "sensors-internal-dns", "dst": "10.3.60.53/32", "port": 53, "protocol": "udp", "src": "10.3.50.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "management-app-ping", "dst": "10.3.20.10/32", "port": null, "protocol": "icmp", "src": "10.3.40.0/24"}
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-no-campus", "dst": "10.3.0.0/16", "port": null, "protocol": "any", "src": "10.3.30.0/24"}
+DRY RUN: no configuration writes sent.
+HTTP requests including login/retries: 3
+
+
+exit=0
+Dry-run audit: 0 writes
+$ python3 sync.py intent.yaml 
+VALID: intent.yaml; student suffix 4903.
+Logged in as netops
+Retry GET /api/v1/vlans: HTTP 503; waiting 1.00s plus jitter
+PLAN: 12 change(s)
+  PUT /api/v1/vlans/10 {"id": 10, "name": "staff"}
+  PUT /api/v1/vlans/20 {"id": 20, "name": "applications"}
+  PUT /api/v1/vlans/30 {"id": 30, "name": "guests"}
+  PUT /api/v1/vlans/40 {"id": 40, "name": "management"}
+  PUT /api/v1/vlans/50 {"id": 50, "name": "iot_sensors"}
+  PUT /api/v1/vlans/60 {"id": 60, "name": "shared-services"}
+  DELETE /api/v1/vlans/99
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-no-admin-ssh", "dst": "10.3.40.0/24", "port": 22, "protocol": "tcp", "src": "10.3.30.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "staff-app-https", "dst": "10.3.20.10/32", "port": 443, "protocol": "tcp", "src": "10.3.10.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "sensors-internal-dns", "dst": "10.3.60.53/32", "port": 53, "protocol": "udp", "src": "10.3.50.0/24"}
+  POST /api/v1/acl/entries {"action": "permit", "description": "management-app-ping", "dst": "10.3.20.10/32", "port": null, "protocol": "icmp", "src": "10.3.40.0/24"}
+  POST /api/v1/acl/entries {"action": "deny", "description": "guests-no-campus", "dst": "10.3.0.0/16", "port": null, "protocol": "any", "src": "10.3.30.0/24"}
+Retry PUT /api/v1/vlans/10: response lost or connection unavailable
+Retry PUT /api/v1/vlans/30: HTTP 503; waiting 1.00s plus jitter
+Retry PUT /api/v1/vlans/30: response lost or connection unavailable
+Retry PUT /api/v1/vlans/30: HTTP 503; waiting 4.00s plus jitter
+Retry PUT /api/v1/vlans/30: response lost or connection unavailable
+Retry PUT /api/v1/vlans/40: response lost or connection unavailable
+Retry POST /api/v1/acl/entries: HTTP 429; waiting 1.00s plus jitter
+Retry POST /api/v1/acl/entries: response lost or connection unavailable
+Retry POST /api/v1/acl/entries: response lost or connection unavailable
+Retry GET /api/v1/vlans: HTTP 503; waiting 1.00s plus jitter
+MATCH: VLANs and ordered ACL match intent; VLAN 1 preserved.
+HTTP requests including login/retries: 28
+
+
+exit=0
+APPLY AUDIT
+{
+  "writes": 12,
+  "items": [
+    {
+      "seq": 1,
+      "time": "17:54:54",
+      "method": "PUT",
+      "path": "/api/v1/vlans/10",
+      "status": 200,
+      "change": "set VLAN 10 staff"
+    },
+    {
+      "seq": 2,
+      "time": "17:54:55",
+      "method": "PUT",
+      "path": "/api/v1/vlans/20",
+      "status": 200,
+      "change": "set VLAN 20 applications"
+    },
+    {
+      "seq": 3,
+      "time": "17:54:56",
+      "method": "PUT",
+      "path": "/api/v1/vlans/30",
+      "status": 201,
+      "change": "created VLAN 30 guests"
+    },
+    {
+      "seq": 4,
+      "time": "17:55:10",
+      "method": "PUT",
+      "path": "/api/v1/vlans/40",
+      "status": 201,
+      "change": "created VLAN 40 management"
+    },
+    {
+      "seq": 5,
+      "time": "17:55:12",
+      "method": "PUT",
+      "path": "/api/v1/vlans/50",
+      "status": 201,
+      "change": "created VLAN 50 iot_sensors"
+    },
+    {
+      "seq": 6,
+      "time": "17:55:12",
+      "method": "PUT",
+      "path": "/api/v1/vlans/60",
+      "status": 201,
+      "change": "created VLAN 60 shared-services"
+    },
+    {
+      "seq": 7,
+      "time": "17:55:12",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 8,
+      "time": "17:55:12",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.3.30.0/24 \u2192 10.3.40.0/24 tcp/22"
+    },
+    {
+      "seq": 9,
+      "time": "17:55:13",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: permit 10.3.10.0/24 \u2192 10.3.20.10/32 tcp/443"
+    },
+    {
+      "seq": 10,
+      "time": "17:55:13",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: permit 10.3.50.0/24 \u2192 10.3.60.53/32 udp/53"
+    },
+    {
+      "seq": 11,
+      "time": "17:55:13",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 4: permit 10.3.40.0/24 \u2192 10.3.20.10/32 icmp"
+    },
+    {
+      "seq": 12,
+      "time": "17:55:14",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 5: deny 10.3.30.0/24 \u2192 10.3.0.0/16 any"
+    }
+  ]
+}
+$ python3 sync.py intent.yaml 
+VALID: intent.yaml; student suffix 4903.
+Logged in as netops
+Retry GET /api/v1/vlans: HTTP 503; waiting 1.00s plus jitter
+PLAN: 0 change(s)
+Retry GET /api/v1/vlans: HTTP 503; waiting 1.00s plus jitter
+Retry GET /api/v1/acl/entries: HTTP 503; waiting 1.00s plus jitter
+Retry GET /api/v1/acl/entries: HTTP 503; waiting 2.00s plus jitter
+MATCH: VLANs and ordered ACL match intent; VLAN 1 preserved.
+HTTP requests including login/retries: 9
+
+
+exit=0
+Second-run audit unchanged: 12 writes
+PASS: exact VLANs, ordered ACL, VLAN 1 preserved, no duplicate ACLs
