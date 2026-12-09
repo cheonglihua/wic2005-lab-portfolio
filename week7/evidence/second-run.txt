@@ -212,4 +212,3 @@ GET /api/v1/acl/entries
 PASS: VLAN 1 preserved; VLANs and ACL exactly match intent; no duplicate ACL entries.
 
 PASS: second run left the complete audit unchanged; no new writes.
-

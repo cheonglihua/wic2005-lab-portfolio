@@ -21,7 +21,7 @@ HTTP requests including login/retries: 3
 
 exit=0
 Dry-run audit: 0 writes
-$ python3 sync.py intent.yaml 
+$ python3 sync.py intent.yaml
 VALID: intent.yaml; student suffix 4903.
 Logged in as netops
 Retry GET /api/v1/vlans: HTTP 503; waiting 1.00s plus jitter
@@ -155,7 +155,7 @@ APPLY AUDIT
     }
   ]
 }
-$ python3 sync.py intent.yaml 
+$ python3 sync.py intent.yaml
 VALID: intent.yaml; student suffix 4903.
 Logged in as netops
 Retry GET /api/v1/vlans: HTTP 503; waiting 1.00s plus jitter

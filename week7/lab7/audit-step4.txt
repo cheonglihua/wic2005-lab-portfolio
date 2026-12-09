@@ -133,4 +133,3 @@ GET /api/v1/lab/audit
 }
 
 PASS: naive duplicate observed; every safe invocation applied exactly one change; keyed replay observed. Chaos switched off.
-

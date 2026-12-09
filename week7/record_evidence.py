@@ -53,8 +53,11 @@ class Record:
                  f"Platform: {platform.platform()}\nMode: real HTTP; unmodified labapi.py subprocess\n{note}")
 
     def add(self, text):
+        separate = self.path.stat().st_size > 0
         with self.path.open("a", encoding="utf-8") as stream:
-            stream.write(redact(text).rstrip() + "\n\n")
+            if separate:
+                stream.write("\n")
+            stream.write(redact(text).rstrip() + "\n")
 
 
 @contextmanager

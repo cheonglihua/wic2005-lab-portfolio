@@ -34,4 +34,3 @@ Site counts: {"johor": 50, "kl-hq": 51, "penang": 51, "pj-dc": 51}
 devices.json SHA256: d9145768899a98118eb25a4df14d802d177f429098ebdd128c8b9748f5813434
 
 PASS: actual HTTP 401 observed, client logged in again and fetched every device.
-

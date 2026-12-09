@@ -23,7 +23,7 @@ def main():
     def run(*args):
         result = subprocess.run([sys.executable, "sync.py", "intent.yaml", *args],
                                 capture_output=True, text=True, timeout=240)
-        transcript.extend(["$ python3 sync.py intent.yaml " + " ".join(args),
+        transcript.extend([("$ python3 sync.py intent.yaml " + " ".join(args)).rstrip(),
                            result.stdout, result.stderr, f"exit={result.returncode}"])
         assert result.returncode == 0, result.stderr
         return result.stdout
