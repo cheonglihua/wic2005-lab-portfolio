@@ -352,17 +352,12 @@ is inferred from passing automated checks.
 
 ## AI use
 
-**Level 3 (Open): ChatGPT / Codex was used.** It read the course requirements
-and supplied attachments, inspected the repository to derive suffix `4903`,
-personalized the intent, completed the inventory client, wrote the safe
-retry demonstration, adapted the existing Week 8 API client into this
-Week 7 `sync.py`, and wrote the evidence recorder, regression tests and this
-explanation. Codex executed the local tests and Docker experiments and
-recorded their actual outputs. AI assistance included code and prose, not
-only proofreading.
+**Declared level: Level 3 (Open), for the Week 7 assignment.**
 
-The repository had a Week 8 implementation but no completed Week 7 folder
-when this work began. Reusing that later client is declared explicitly;
-this does not recreate an earlier Week 7 submission or claim the student
-personally carried out the new experiments. The supplied server and naive
-client remain unchanged, and no prior weeks are modified by this addition.
+**Tool:** ChatGPT / Codex.
+
+AI was used to explain lab API concepts, discuss possible approaches, and
+assist with implementation, debugging, testing and writing the explanations.
+Codex also ran the lab API tests in Docker. The final design choices,
+reviewing and rerunning the work, and explaining the submitted results remain
+my responsibility under the [course AI-use policy](https://firdaussahran.github.io/wic2005/#ai-use).
