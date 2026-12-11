@@ -4,7 +4,10 @@ def document(vlan_range):
     def ref(name):
         return {'$ref': '#/components/schemas/' + name}
     def obj(props, required=()):
-        return {'type':'object','properties':props,'required':list(required)}
+        schema = {'type':'object','properties':props}
+        if required:
+            schema['required'] = list(required)
+        return schema
     string = {'type':'string'}
     integer = {'type':'integer'}
     device = {'name':{'type':'string','pattern':'^[a-z0-9-]{3,32}$'},'role':{'type':'string','enum':['core','distribution','access','edge','wireless']},'ip':{'type':'string','format':'ipv4'},'model':string}
